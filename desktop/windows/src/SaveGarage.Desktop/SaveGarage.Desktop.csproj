@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Save Garage for Windows: the desktop app (a native window that shows the bundled engine's UI).
+       Built on Linux or Windows with: dotnet publish -c Release (desktop/windows/build.sh does it, with the engine). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- WebView2Loader.dll stays next to the program instead of being unpacked to %TEMP% at each start -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <AssemblyName>Save Garage</AssemblyName>
+    <RootNamespace>SaveGarage.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+
+    <!-- the shell's own version (SAVEGARAGE_SHELL=windows/<this>); the engine has its own -->
+    <Version>0.1.0</Version>
+    <Company>NotHGM</Company>
+    <Product>Save Garage</Product>
+    <AssemblyTitle>Save Garage</AssemblyTitle>
+    <Description>Save Garage</Description>
+    <Copyright>Copyright (C) 2026 NotHGM. GNU GPL v3 with the additional terms in NOTICE.</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\icon-256.png" LogicalName="SaveGarage.icon-256.png" />
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="SaveGarage.app.ico" />
+    <!-- the page's file and folder choosers through this program's own dialog (WebHost, FilePick) -->
+    <EmbeddedResource Include="Assets\filepick.js" LogicalName="SaveGarage.filepick.js" />
+  </ItemGroup>
+
+  <!-- The WebView2 package references its WPF wrapper too, which a WinForms app doesn't use (and which pulls in a
+       second WindowsBase). -->
+  <Target Name="DropWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

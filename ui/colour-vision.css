@@ -1,0 +1,210 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
+/* Colour vision (ui/colour-vision.js): an optional set of colours for protanopia, deuteranopia or tritanopia, or a
+   high-contrast set, picked from the Colours button in the top bar. ui/colour-vision.js puts the choice on <html> as
+   data-cv="protanopia" | "deuteranopia" | "tritanopia" | "high-contrast". Default sets no attribute, so nothing in this
+   file changes the page unless a set is chosen (the one exception: the shapes for Windows contrast themes at the end).
+
+   How it works: the semantic tokens in tokens.css (--sg-ok, --sg-wait, --sg-bad, the road-sign colours, focus, lines)
+   are remapped, never a filter over the page. Game colours (paint, liveries, clothing swatches, hair and tattoo colours,
+   the 3D models, the map art) are drawn from the game's own values in inline styles and textures, which no token
+   reaches, so they keep their real colours. On top of the colours, every chosen set adds shapes that don't depend on
+   colour: status dots become a tick (ok), a diamond (waiting) or a cross (problem), as the road signs are a square, a
+   diamond and an octagon; the current step is an arrow; a selected card or chip gets a double ring.
+
+   The colours were chosen with tests/colourvision_math.py (Machado 2009 simulation, CIEDE2000, WCAG contrast) and are
+   checked by tests/test_colourvision.py: ok, waiting and problem stay apart under the deficiency each set is for, and
+   reach 3:1 (shapes) and 4.5:1 (text) on every night surface. */
+
+:root {
+  /* the shapes, as masks: their colour is the element's background, so each set colours them (black = shown) */
+  --sg-cv-mark-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.8 6.4 4.7 9.3 10.2 2.9' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sg-cv-mark-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .5 11.5 6 6 11.5 .5 6z'/%3E%3C/svg%3E");
+  --sg-cv-mark-bad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 2.4l7.2 7.2M9.6 2.4 2.4 9.6' stroke='%23000' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --sg-cv-mark-none: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  --sg-cv-mark-now: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 1.2 10.8 6 2.5 10.8z'/%3E%3C/svg%3E");
+}
+
+/* ================================================================ the sets: tokens only */
+
+/* Protanopia (no long-wavelength cones): reds look dark. Ok is blue, waiting yellow, a problem a bright orange that
+   keeps its lightness. */
+:root[data-cv="protanopia"] {
+  --sg-sign-green: #4ea8ff;  --sg-sign-green-text: #b4d8ff;
+  --sg-sign-yellow: #ffe14a; --sg-sign-yellow-text: #fff3b0;
+  --sg-sign-red: #ff5a00;    --sg-sign-red-text: #ff8f4d;
+  --sg-focus: #ffa8cc;
+  --sg-cv-select: var(--sg-text-1);
+}
+/* Deuteranopia (no medium-wavelength cones): red and green fall together at the same lightness. Ok is a lighter blue,
+   waiting a pale yellow, a problem a darker orange, so lightness parts them as well as hue. */
+:root[data-cv="deuteranopia"] {
+  --sg-sign-green: #5ab0ff;  --sg-sign-green-text: #b8dcff;
+  --sg-sign-yellow: #ffeb70; --sg-sign-yellow-text: #fff6c2;
+  --sg-sign-red: #e35a00;    --sg-sign-red-text: #ff8c42;
+  --sg-cv-select: var(--sg-text-1);
+}
+/* Tritanopia (no short-wavelength cones): blue and green, and yellow and violet, fall together. Ok is cyan-blue,
+   waiting a light yellow, a problem a rose red. */
+:root[data-cv="tritanopia"] {
+  --sg-sign-green: #21b9e8;  --sg-sign-green-text: #a0e4ff;
+  --sg-sign-yellow: #fff27a; --sg-sign-yellow-text: #fff8c4;
+  --sg-sign-red: #ff2f5c;    --sg-sign-red-text: #ff9db2;
+  --sg-cv-select: var(--sg-text-1);
+}
+/* High contrast: darker surfaces, lighter secondary text, stronger lines and controls, a yellow focus ring, and the
+   status colours of the colour-vision sets at their lightest. */
+:root[data-cv="high-contrast"] {
+  --sg-bg: #000000;
+  --sg-surface-1: #0b0b14;
+  --sg-surface-2: #16151f;
+  --sg-surface-3: #22202e;
+  --sg-surface-sunken: #000000;
+  --sg-text-1: #ffffff;
+  --sg-text-2: #e8e6f2;
+  --sg-text-3: #d4d1e6;
+  --sg-text-accent: #ffb8d4;
+  --sg-line-1: rgb(255 255 255 / .3);
+  --sg-line-2: rgb(255 255 255 / .55);
+  --sg-line-control: rgb(255 255 255 / .8);
+  --sg-input-border-hover: #ffffff;
+  --sg-tube-off: rgb(255 255 255 / .45);
+  --sg-focus: #ffff00;
+  --sg-bar-bg: #0b0b14;
+  --sg-sign-green: #5cc8ff;  --sg-sign-green-text: #a6e0ff;
+  --sg-sign-yellow: #fff27a; --sg-sign-yellow-text: #fff8c4;
+  --sg-sign-red: #f06800;    --sg-sign-red-text: #ff8f4d;
+  --sg-cv-select: #ffffff;
+}
+/* tokens.css's roles built on these (--sg-ok, --sg-wait, --sg-bad, --sg-input-border-focus, --sg-input-border-invalid,
+   --sg-input-bg, ...) are declared on :root too, so they resolve to the set's values without being repeated here. */
+
+/* ================================================================ shapes as well as colours */
+
+/* status dots (the top bar's pills, Key file ready, the update line): a tick, a diamond, a cross; no state, a ring.
+   Not the dot by a character's name on Home, which is that character's colour, not a status. */
+:root[data-cv] .dot:not(.char-name .dot) {
+  width: 11px; height: 11px; border-radius: 0; background: var(--sg-text-3); box-shadow: none;
+  -webkit-mask: var(--sg-cv-mark-none) center / contain no-repeat; mask: var(--sg-cv-mark-none) center / contain no-repeat;
+}
+:root[data-cv] .dot.ok:not(.char-name .dot) { background: var(--sg-ok); -webkit-mask-image: var(--sg-cv-mark-ok); mask-image: var(--sg-cv-mark-ok); }
+:root[data-cv] .dot.wait:not(.char-name .dot) { background: var(--sg-wait); -webkit-mask-image: var(--sg-cv-mark-wait); mask-image: var(--sg-cv-mark-wait); }
+:root[data-cv] .dot.bad:not(.char-name .dot) { background: var(--sg-bad); -webkit-mask-image: var(--sg-cv-mark-bad); mask-image: var(--sg-cv-mark-bad); }
+
+/* a task's stage line: running (diamond), done (tick), failed (cross) */
+:root[data-cv] .job .stage::before {
+  width: 14px; height: 14px; border-radius: 0; box-shadow: none; background: var(--sg-wait);
+  -webkit-mask: var(--sg-cv-mark-wait) center / contain no-repeat; mask: var(--sg-cv-mark-wait) center / contain no-repeat;
+}
+:root[data-cv] .job.ok .stage::before { background: var(--sg-ok); -webkit-mask-image: var(--sg-cv-mark-ok); mask-image: var(--sg-cv-mark-ok); }
+:root[data-cv] .job.err .stage::before { background: var(--sg-bad); -webkit-mask-image: var(--sg-cv-mark-bad); mask-image: var(--sg-cv-mark-bad); }
+:root[data-cv] .job.err { border-color: color-mix(in srgb, var(--sg-bad) 55%, transparent);
+  background: linear-gradient(color-mix(in srgb, var(--sg-bad) 7%, transparent), color-mix(in srgb, var(--sg-bad) 7%, transparent)), var(--sg-surface-1); }
+
+/* the steps of a task: still to come (ring), done (tick), now (an arrow in the reading direction) */
+:root[data-cv] .stages li::before {
+  width: 11px; height: 11px; border: 0; border-radius: 0; background: var(--sg-text-3);
+  -webkit-mask: var(--sg-cv-mark-none) center / contain no-repeat; mask: var(--sg-cv-mark-none) center / contain no-repeat;
+}
+:root[data-cv] .stages li.done::before { background: var(--sg-ok); -webkit-mask-image: var(--sg-cv-mark-ok); mask-image: var(--sg-cv-mark-ok); }
+:root[data-cv] .stages li[aria-current]::before { background: var(--sg-text-1); box-shadow: none; -webkit-mask-image: var(--sg-cv-mark-now); mask-image: var(--sg-cv-mark-now); }
+:root[data-cv] [dir="rtl"] .stages li[aria-current]::before, :root[data-cv][dir="rtl"] .stages li[aria-current]::before { transform: scaleX(-1); }
+:root[data-cv] .stages li[aria-current] { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
+/* the road signs drawn in the icon sprite (Tested on PS5, Not tested yet, Can break your save) keep their shapes and take
+   the set's colours: a stylesheet can't reach into an <svg><use> copy, so ui/colour-vision.js points their fills at
+   --sg-sign-green, --sg-sign-yellow and --sg-sign-red, whose Default values are the colours drawn there before */
+
+/* warning and problem panels: their edges in the set's colours, thicker, so the panel reads by its frame too */
+:root[data-cv] .callout { border-width: 2px; border-color: color-mix(in srgb, var(--sg-sign-yellow) 55%, transparent); }
+:root[data-cv] .callout.danger { border-style: double; border-width: 3px; border-color: color-mix(in srgb, var(--sg-sign-red) 70%, transparent); }
+:root[data-cv] .callout.info { border-color: var(--sg-line-2); }
+:root[data-cv] .callout.send-safe-after, :root[data-cv] .callout.send-prep.ready { border-color: color-mix(in srgb, var(--sg-sign-green) 60%, transparent); }
+:root[data-cv] .power { border-width: 2px; border-color: color-mix(in srgb, var(--sg-sign-yellow) 55%, transparent); }
+:root[data-cv] .power svg path, :root[data-cv] .power svg line { stroke: var(--sg-sign-yellow); }
+
+/* what's selected (a save, a weapon, a category, a character, the open view): a double ring as well as the glow.
+   Not while the keyboard is on it: the focus ring is shown then. */
+:root[data-cv] :is(.save[aria-pressed="true"], .wd-cat[aria-pressed="true"], .weapons.guns li.on, .cons li.on, .wd-who-card.is-on,
+  .wd-gun-card.is-on, .cl-promo-who.is-on, .pa-card.is-on, .mast-pill[aria-current="page"], button[aria-pressed="true"],
+  [role="tab"][aria-selected="true"]):not(:focus-visible) {
+  outline: 3px double var(--sg-cv-select); outline-offset: 1px;
+}
+:root[data-cv] .round[aria-selected="true"]:not(:focus-visible) .disc { outline: 3px double var(--sg-cv-select); outline-offset: 3px; }
+:root[data-cv] .round[aria-selected="true"] { text-decoration: underline; text-underline-offset: .25em; }
+
+/* an edited row in All stats: a wider bar at its start */
+:root[data-cv] .raw tr.changed td:first-child { box-shadow: inset 4px 0 0 var(--sg-text-1); }
+:root[data-cv][dir="rtl"] .raw tr.changed td:first-child { box-shadow: inset -4px 0 0 var(--sg-text-1); }
+
+/* the Teleport marker on a spot the game can't put you: a cross on the pin, not only a grey pin */
+:root[data-cv] .tpm-pin2.is-bad::after, :root[data-cv] .tpm-gpin.is-bad::after {
+  content: ""; position: absolute; width: 11px; height: 11px; left: -5.5px; top: -21.5px; border-radius: 0; background: #ffffff;
+  -webkit-mask: var(--sg-cv-mark-bad) center / contain no-repeat; mask: var(--sg-cv-mark-bad) center / contain no-repeat;
+}
+:root[data-cv] .tpm-gpin.is-bad::after { width: 12px; height: 12px; left: -6px; top: -26px; }
+
+/* ================================================================ high contrast only */
+:root[data-cv="high-contrast"] :focus-visible { outline-width: 3px; }
+:root[data-cv="high-contrast"] .bar { box-shadow: inset 0 0 0 1px var(--sg-line-control); }
+:root[data-cv="high-contrast"] .bar span { box-shadow: none; }
+:root[data-cv="high-contrast"] .btn.primary { box-shadow: 0 0 0 2px var(--sg-text-1); }
+:root[data-cv="high-contrast"] .pill, :root[data-cv="high-contrast"] .mast-pill, :root[data-cv="high-contrast"] .lang { background: #000000; border-color: var(--sg-line-2); }
+:root[data-cv="high-contrast"] .brand-sub { color: var(--sg-text-1); }
+
+/* ================================================================ the Colours dialog (ui/colour-vision.js) */
+.cv-pill .icon { width: 1rem; height: 1rem; }
+.cv-dlg .cv-lead { color: var(--sg-text-2); font-size: var(--sg-text-small); max-width: var(--sg-measure); }
+.cv-opts { display: grid; gap: .4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cv-opts > legend { padding: 0; margin-bottom: .4rem; font-weight: 600; }
+.cv-dlg .dialog-box { gap: var(--sg-space-3); }
+.cv-opt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .1rem var(--sg-space-3); padding: .5rem .8rem;
+  border-radius: var(--sg-radius-md); border: 1px solid var(--sg-line-2); background: var(--sg-surface-2); cursor: pointer; }
+.cv-opt:has(input:checked) { border-color: var(--sg-text-1); box-shadow: inset 0 0 0 1px var(--sg-text-1); }
+.cv-opt:has(input:focus-visible) { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+.cv-opt input:focus-visible { outline: none; }
+.cv-opt-name { font-weight: 600; }
+.cv-opt-desc { grid-column: 2 / -1; color: var(--sg-text-2); font-size: var(--sg-text-small); line-height: 1.4; }
+.cv-opt-check { visibility: hidden; font-size: var(--sg-text-label); font-weight: 600; color: var(--sg-text-1); white-space: nowrap; }
+.cv-opt:has(input:checked) .cv-opt-check { visibility: visible; }
+/* a preview of each set's three states, drawn in that set's own colours whatever is chosen now */
+.cv-swatch { display: inline-flex; gap: .3rem; align-items: center; }
+.cv-swatch i { display: inline-block; width: 12px; height: 12px; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; background: var(--c); }
+.cv-swatch i.ok { --m: var(--sg-cv-mark-ok); } .cv-swatch i.wait { --m: var(--sg-cv-mark-wait); } .cv-swatch i.bad { --m: var(--sg-cv-mark-bad); }
+.cv-swatch[data-set="default"] i.ok { --c: #35c26d; } .cv-swatch[data-set="default"] i.wait { --c: #f6d732; } .cv-swatch[data-set="default"] i.bad { --c: #f3413c; }
+.cv-swatch[data-set="protanopia"] i.ok { --c: #4ea8ff; } .cv-swatch[data-set="protanopia"] i.wait { --c: #ffe14a; } .cv-swatch[data-set="protanopia"] i.bad { --c: #ff5a00; }
+.cv-swatch[data-set="deuteranopia"] i.ok { --c: #5ab0ff; } .cv-swatch[data-set="deuteranopia"] i.wait { --c: #ffeb70; } .cv-swatch[data-set="deuteranopia"] i.bad { --c: #e35a00; }
+.cv-swatch[data-set="tritanopia"] i.ok { --c: #21b9e8; } .cv-swatch[data-set="tritanopia"] i.wait { --c: #fff27a; } .cv-swatch[data-set="tritanopia"] i.bad { --c: #ff2f5c; }
+.cv-swatch[data-set="high-contrast"] i.ok { --c: #5cc8ff; } .cv-swatch[data-set="high-contrast"] i.wait { --c: #fff27a; } .cv-swatch[data-set="high-contrast"] i.bad { --c: #f06800; }
+.cv-system { margin: 0; color: var(--sg-text-2); font-size: var(--sg-text-small); }
+.cv-system[hidden] { display: none; }
+.cv-note { margin: 0; color: var(--sg-text-3); font-size: var(--sg-text-small); max-width: var(--sg-measure); }
+/* under 1100px the pill is the icon alone (its name stays for screen readers and shows as a tooltip), so the top bar's
+   rows mostly keep the height they had without it */
+@media (max-width: 1100px) {
+  #cv-pill { width: 2rem; padding: 0; justify-content: center; }
+  #cv-pill::after { inset: -6px; }
+  #cv-pill .mast-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  /* styles.css pins Help and the Support heart to the corner by the wordmark on a phone; this one stays in the row
+     with the status and the version. Relative, not static, and above: there #find-pill is static, so its 44px hit
+     area (an absolute ::after) spreads over the whole top bar and would take this button's taps */
+  #cv-pill { position: relative; z-index: 1; inset: auto; }
+  .cv-opt { grid-template-columns: auto 1fr; }
+  .cv-opt .cv-swatch { grid-column: 2; }
+}
+@media (forced-colors: active) {
+  .cv-swatch i { forced-color-adjust: none; background: CanvasText; }
+  .cv-opt:has(input:checked) { border: 2px solid Highlight; }
+  /* Windows contrast themes paint every background in the theme's own colour, which hides the status dots: draw the
+     dots' shapes in the text colour instead, whichever set is chosen (this is the one rule here that runs with Default) */
+  .dot:not(.char-name .dot), .job .stage::before, .stages li::before {
+    forced-color-adjust: none; background: CanvasText !important; border: 0; border-radius: 0; box-shadow: none;
+    -webkit-mask: var(--sg-cv-mark-none) center / contain no-repeat; mask: var(--sg-cv-mark-none) center / contain no-repeat;
+  }
+  .dot:not(.char-name .dot) { width: 11px; height: 11px; }
+  .dot.ok:not(.char-name .dot), .job.ok .stage::before, .stages li.done::before { -webkit-mask-image: var(--sg-cv-mark-ok); mask-image: var(--sg-cv-mark-ok); }
+  .dot.wait:not(.char-name .dot), .job .stage::before { -webkit-mask-image: var(--sg-cv-mark-wait); mask-image: var(--sg-cv-mark-wait); }
+  .dot.bad:not(.char-name .dot), .job.err .stage::before { -webkit-mask-image: var(--sg-cv-mark-bad); mask-image: var(--sg-cv-mark-bad); }
+  .stages li[aria-current]::before { -webkit-mask-image: var(--sg-cv-mark-now); mask-image: var(--sg-cv-mark-now); }
+}

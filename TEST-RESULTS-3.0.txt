@@ -1,0 +1,6 @@
+Offline checks, 20 December 2026
+27 passed, 22 skipped (inherited garage tests with unavailable fixtures).
+Command: PYTHONPATH=engine:vendor python -m pytest -q tests/test_vault_lab.py tests/test_vault_launcher30.py tests/test_garage_mods.py tests/test_garage_mods_155.py tests/test_garage_mods_157.py
+Python launcher --use-current-python --check-dependencies: passed with installed cryptography and psutil.
+Node syntax check ui/vault/app.js: passed.
+No live console, Windows/Parallels, first-boot network install or interactive browser testing performed.

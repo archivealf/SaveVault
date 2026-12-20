@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- SYNTHETIC TEST FIXTURE for tests/test_themes.py (driven by tests/themes_browser.mjs). Not a real save, not real game
+     assets: a made-up page of Save Garage's own parts (words on the page, on cards, raised and pressed panels, a field,
+     buttons, status pills and road signs) drawn with the real stylesheets, and made-up "game colour" stand-ins with
+     fixed colours, used only to check that every colour theme keeps words readable and never changes game colours. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100f27">
+<title>Colour themes fixture (synthetic)</title>
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="../../ui/styles.css">
+<link rel="stylesheet" href="../../ui/colour-vision.css">
+<link rel="stylesheet" href="../../ui/appearance.css">
+<link rel="stylesheet" href="../../ui/themes.css" data-th-css>
+<script src="../../ui/colour-vision.js"></script>
+<script src="../../ui/appearance.js"></script>
+<style>
+  body { padding: 16px; gap: 12px; }
+  .thx-banner { font: 600 13px/1.3 sans-serif; color: #fff; background: #444; padding: 4px 8px; margin: 0; }
+  .thx-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .thx-box { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--sg-line-2); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+  .thx-s1 { background: var(--sg-surface-1); } .thx-s2 { background: var(--sg-surface-2); } .thx-s3 { background: var(--sg-surface-3); }
+  .thx-sk { background: var(--sg-surface-sunken); }
+  .thx-box p { margin: 0; }
+  .t1 { color: var(--sg-text-1); } .t2 { color: var(--sg-text-2); } .t3 { color: var(--sg-text-3); } .ta { color: var(--sg-text-accent); }
+  .tp { color: var(--sg-text-projected); } .tc { color: var(--sg-cash); } .tl { color: var(--sg-orchid); } .tj { color: var(--sg-lagoon); }
+  .tg { color: var(--sg-sign-green-text); } .ty { color: var(--sg-sign-yellow-text); } .tr { color: var(--sg-sign-red-text); }
+  .thx-game { width: 40px; height: 40px; border: 0; padding: 0; border-radius: 50%; }
+</style>
+</head>
+<body>
+<p class="thx-banner">Synthetic test fixture: not real game assets</p>
+<div class="thx-row" id="on-page">
+  <p class="t1">Page words</p><p class="t2">Help text</p><p class="t3">Quiet label</p><a class="ta" href="#on-page">A link</a>
+  <p class="tp">After your edits</p><p class="tc">$85,000</p><p class="tl">Lucia</p><p class="tj">Jason</p>
+</div>
+<div class="thx-box thx-s1" id="card">
+  <p class="t1">Card title</p><p class="t2">Card help</p><p class="t3">Card label</p><p class="ta">Was 57,794</p><p class="tp">Will be 60,000</p>
+  <p class="tg">Tested on PS5</p><p class="ty">Not tested yet</p><p class="tr">Can break your save</p>
+</div>
+<div class="thx-box thx-s2" id="raised"><p class="t1">Menu item</p><p class="t2">Raised help</p><p class="t3">Raised label</p><p class="ta">Raised link</p></div>
+<div class="thx-box thx-s3" id="pressed"><p class="t1">Selected chip</p><p class="t2">Pressed help</p><p class="t3">Pressed label</p><p class="ta">Pressed accent</p></div>
+<div class="thx-box thx-sk" id="sunken"><p class="t1">Sunken words</p><p class="t3">Sunken label</p><p class="tc">$1,250</p></div>
+<div class="thx-row" id="buttons">
+  <button class="btn primary" type="button">Save edits</button>
+  <button class="btn" type="button">Cancel</button>
+  <button class="btn quiet" type="button">Not now</button>
+  <span class="pill" id="p-ok"><span class="dot ok"></span>Ok</span>
+  <span class="pill" id="p-wait"><span class="dot wait"></span>Waiting</span>
+  <span class="pill" id="p-bad"><span class="dot bad"></span>Problem</span>
+</div>
+<div class="thx-row" id="signs">
+  <span class="risk tested" id="r-ok">Tested on PS5</span>
+  <span class="risk caution" id="r-wait">Not tested yet</span>
+  <span class="risk danger" id="r-bad">Can break your save</span>
+</div>
+<div class="thx-row gp-swatches" id="game">
+  <button class="thx-game" type="button" data-game="#b01e2e" style="background:#b01e2e" aria-label="Synthetic paint 1"></button>
+  <button class="thx-game" type="button" data-game="#1e7a3c" style="background:#1e7a3c" aria-label="Synthetic paint 2"></button>
+  <button class="thx-game" type="button" data-game="#f2c200" style="background:#f2c200" aria-label="Synthetic paint 3"></button>
+  <button class="thx-game" type="button" data-game="#f4f4f4" style="background:#f4f4f4" aria-label="Synthetic paint 4"></button>
+  <button class="thx-game" type="button" data-game="#101010" style="background:#101010" aria-label="Synthetic paint 5"></button>
+  <img id="game-img" width="40" height="40" alt="Synthetic picture" data-game="#2e7d32"
+       src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%232e7d32'/%3E%3C/svg%3E">
+  <canvas id="game-canvas" width="40" height="40" data-game="#c62828"></canvas>
+</div>
+<script>
+  var cv = document.getElementById('game-canvas').getContext('2d'); cv.fillStyle = '#c62828'; cv.fillRect(0, 0, 40, 40);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+Save Vault 2.0 — test results (20 December 2026)
+Upstream source version 1.66.0, commit 60c7546279557b72b93d5385a8674f98139f04a2
+Linux x86-64, Python 3.12, cryptography 44.0.3, psutil 7.2.2, pytest 9.2.0
+
+PASS: primary regression suite — 177 passed, 10 skipped, 94 subtests passed (68.64 s).
+  test_savevault_bridge.py
+  test_money_cash.py
+  test_xboxsave.py
+  test_xbox_cloud.py
+  test_xbox_api.py
+  test_api_guards.py
+  test_clothing_unlock.py
+  test_garage_mods.py
+  test_jsav_padding.py
+  test_pairing.py
+  test_sendback_sim.py
+  test_upload_ipv6.py
+  Initial run had one documentation-text assertion failure caused by renaming the
+  original README. The test now reads the relocated original UPSTREAM-README.md
+  without changing its assertions; full primary rerun passed.
+
+PASS: additional regression suite — 131 passed, 17 skipped, 652 subtests passed (4.89 s).
+  test_savevault_bridge.py (overlaps primary)
+  test_xbox_cloud.py::WayBackText::test_readme (overlaps primary)
+  test_barber.py, test_outfits.py, test_levels_body.py, test_teleport.py,
+  test_missions_162.py, test_guns_155.py
+  These separate suite counts overlap; skipped tests are not passes.
+
+PASS: real launcher and local HTTP smoke — isolated temporary home/runtime,
+  per-session cookie handshake, unauthenticated request 403, upstream state and
+  integrated Vault state. Reproduced with tests/vault_launcher_smoke.py.
+
+PASS: rendered Chromium 158.0.8127.0 / Playwright 1.66.1 end-to-end UI —
+  full editor -> Snapshot Vault -> import a synthetic story save -> open
+  independent copy in full editor -> capture saved copy -> two snapshots.
+  No page errors. Reproduced with tests/vault_browser_smoke.py using isolated
+  data and blocking external browser requests. One initial test harness attempt
+  used a JS eval prohibited by the Vault's CSP; locator assertions replaced it.
+  The application's security policy was not relaxed.
+
+PASS: JavaScript syntax checks on main UI and integrated Vault; Python compile
+  checks of launcher, modified app and archive bridge.
+PASS: original GitHub archive ZIP integrity check; 40 files across native Xbox
+  and PS5 transfer, crypto worker, asset grant and update subsystems matched
+  upstream source byte-for-byte. Official-release-only credentials absent.
+
+NOT TESTED: real PS5, real Xbox console, production cloud sync, external
+  GarlicSaves worker access, actual retail save round-trip, Windows and macOS
+  launch execution, all upstream regression tests, or official-only hosted
+  model and backup services. Mock transfer tests do not establish hardware
+  compatibility. Upstream platform/feature warnings continue to apply.

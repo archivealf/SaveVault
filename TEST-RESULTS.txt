@@ -1,0 +1,38 @@
+Save Vault 2.1 — verification (20 December 2026)
+Base: Save Vault 2.0 / NotHGM Save Garage 1.66.0
+Linux x86-64, Python 3.12, Chromium 158.0.8127.0
+
+PASS: Local file and editor regression suite:
+  175 passed, 27 skipped, 726 subtests passed (5.64 s).
+  test_money_cash.py, test_xboxsave.py, test_clothing_unlock.py,
+  test_garage_mods.py, test_jsav_padding.py, test_barber.py,
+  test_outfits.py, test_levels_body.py, test_teleport.py,
+  test_missions_162.py, test_guns_155.py
+
+PASS: Navigation, task reachability, pairing-message and body-slider tests
+  37 passed (3.55 s): test_redesign_153.py, test_bodysliders_162.py,
+  test_pairhints_161.py. Adapted navigation assertions to the new sidebar,
+  keeping all original section identifiers and actions.
+
+PASS: JavaScript syntax checks: ui/app.js, ui/platform-choice.js, ui/vault/app.js.
+PASS: Engine directory and archive client JS unchanged from Save Vault 2.0,
+  excluding generated Python caches; verified via recursive diff.
+PASS: Source launcher smoke with authenticated loopback, unauthorized 403,
+  and both editor and archive state endpoints (earlier 2.1 iteration).
+PASS: Rendered Chromium smoke with synthetic fixture and isolated temporary
+  files: full editor -> Vault -> import -> open copy -> module navigation
+  including Money, Guns and ammo, Wardrobe, Garage -> keyboard tab switching
+  -> 390px viewport -> capture -> two snapshots, no page errors.
+  This passed before the final toolbar and copy refinements. The subsequent
+  browser run rendered connect, overview, money, mobile and archive screens,
+  which were inspected, but the process result could not be collected because
+  the external-service check was blocked by the execution review. The final
+  minor restoration of a localized Xbox message was checked statically.
+  No claim of an additional completed end-to-end run.
+
+LIMITS: No live PS5 or Xbox console, actual account, or real console transfer
+  was tested. External service availability/authorization and Windows Xbox
+  support remain inherited constraints. The later combined regression run
+  was not counted because its final result could not be collected. No live
+  service or console round-trip is required to verify the UI redesign.
+  See TEST-RESULTS-2.0.txt for previous version verification, not new passes.

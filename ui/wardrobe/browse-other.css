@@ -1,0 +1,73 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+   NPC clothes inside Browse (lane D's private file, ui/wardrobe/browse-other.js). Every class starts with
+   wdx-oc-; sizes, colours and motion come from tokens.css (--sg-*). Logical properties only, so Arabic mirrors by
+   itself. The grid is windowed: rows are absolutely placed by browse-other.js (translateY), so nothing here gives a
+   row a height of its own. */
+.wdx .wdx-oc { display: flex; flex-direction: column; gap: var(--sg-space-3); block-size: 100%; min-block-size: 0; }
+.wdx .wdx-oc[hidden] { display: none; }
+.wdx .wdx-oc-intro { margin: 0; color: var(--sg-text-2); font-size: .88em; line-height: 1.4; }
+.wdx .wdx-oc-chars { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); }
+.wdx .wdx-oc-charb { flex: 1 1 0; min-block-size: 32px; border: 0; border-radius: var(--sg-radius-sm); background: transparent; color: var(--sg-text-2); font: inherit; font-weight: 600; cursor: pointer; }
+.wdx .wdx-oc-charb.wdx-is-on { background: var(--sg-surface-1); color: var(--sg-text-1); box-shadow: var(--sg-elev-1); }
+.wdx .wdx-oc-charb:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+.wdx .wdx-oc-search { position: relative; display: flex; align-items: center; }
+.wdx .wdx-oc-sicon { position: absolute; inset-inline-start: .6rem; inline-size: 1.05em; block-size: 1.05em; color: var(--sg-text-3); pointer-events: none; }
+.wdx .wdx-oc-q { inline-size: 100%; min-block-size: 40px; padding-block: .4rem; padding-inline: 2.2rem 2.2rem; border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); color: var(--sg-text-1); font: inherit; }
+.wdx .wdx-oc-q:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 1px; }
+.wdx .wdx-oc-qx { position: absolute; inset-inline-end: .4rem; display: inline-flex; padding: .3rem; border: 0; border-radius: 50%; background: transparent; color: var(--sg-text-2); cursor: pointer; }
+.wdx .wdx-oc-qx[hidden] { display: none; }
+.wdx .wdx-oc-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.wdx .wdx-oc-chip { display: inline-flex; align-items: center; gap: .3rem; min-block-size: 30px; padding-block: .2rem; padding-inline: .55rem; border: 1px solid var(--sg-line-2); border-radius: 999px; background: var(--sg-surface-2); color: var(--sg-text-2); font: inherit; font-size: .84em; font-weight: 600; cursor: pointer; }
+.wdx .wdx-oc-chip .icon { inline-size: 1em; block-size: 1em; }
+.wdx .wdx-oc-chip.wdx-is-on { border-color: var(--sg-accent-solid); background: var(--sg-accent-soft, var(--sg-surface-1)); color: var(--sg-text-1); }
+.wdx .wdx-oc-chip:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+.wdx .wdx-oc-n { color: var(--sg-text-3); font-variant-numeric: tabular-nums; }
+/* scrollfix-166: the non-grid chrome (the two intros, the character toggle, the search, the filter chips and the
+   whole add box) must keep its own height and never shrink; otherwise, in a bounded host (the classic Outfit editor's
+   picker, capped at min(66vh, 36rem), and the new Wardrobe side panel), the add box and intros shrank the windowed
+   grid's scroller to a zero height, so no tiles showed and nothing scrolled. The scroller takes whatever height is
+   left, with a floor of 8rem so at least one row is always visible and scrollable; a host too short for that then
+   scrolls as a whole (the classic picker body already does, overflow:auto). */
+.wdx .wdx-oc-intro, .wdx .wdx-oc-chars, .wdx .wdx-oc-search, .wdx .wdx-oc-filters, .wdx .wdx-oc-add { flex: 0 0 auto; }
+.wdx .wdx-oc-scroll { position: relative; flex: 1 1 auto; min-block-size: 8rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.wdx .wdx-oc-space { position: relative; inline-size: 100%; }
+.wdx .wdx-oc-row { position: absolute; inset-inline: 0; display: grid; grid-template-columns: repeat(var(--wdx-oc-cols, 3), 1fr); gap: 8px; }
+.wdx .wdx-oc-empty, .wdx .wdx-oc-loading { padding: var(--sg-space-4); color: var(--sg-text-2); text-align: center; }
+.wdx .wdx-oc-empty[hidden], .wdx .wdx-oc-loading[hidden] { display: none; }
+.wdx .wdx-oc-tile { display: flex; flex-direction: column; gap: .3rem; min-inline-size: 0; padding: .35rem; border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.wdx .wdx-oc-tile:hover { border-color: var(--sg-line-2); }
+.wdx .wdx-oc-tile:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+.wdx .wdx-oc-tile.wdx-is-preview { border-color: var(--sg-accent-solid); }
+.wdx .wdx-oc-pic { position: relative; display: block; aspect-ratio: 1; border-radius: var(--sg-radius-sm); overflow: hidden; background: radial-gradient(110% 80% at 50% 18%, #8b889f 0%, #5f5c76 48%, #3a3853 100%); }
+.wdx .wdx-oc-pic img, .wdx .wdx-oc-cell { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.wdx .wdx-oc-cell { background-repeat: no-repeat; background-position: center; background-size: cover; }
+.wdx .wdx-oc-pic.wdx-is-ph { display: flex; align-items: center; justify-content: center; }
+.wdx .wdx-oc-ic { inline-size: 40%; block-size: 40%; color: #cfccdd; opacity: .8; }
+.wdx .wdx-oc-txt { display: flex; flex-direction: column; gap: 1px; min-inline-size: 0; }
+.wdx .wdx-oc-name { font-size: .8em; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wdx .wdx-oc-hash { font-size: .7em; color: var(--sg-text-3); font-variant-numeric: tabular-nums; }
+.wdx .wdx-oc-marks { display: flex; flex-direction: column; gap: 2px; }
+.wdx .wdx-oc-pill { display: inline-flex; align-items: center; gap: .25rem; align-self: flex-start; padding: 1px .4rem; border-radius: 999px; font-size: .66em; font-weight: 700; background: var(--sg-surface-3); color: var(--sg-text-2); }
+.wdx .wdx-oc-pill .icon { inline-size: .9em; block-size: .9em; }
+.wdx .wdx-oc-limit { font-size: .68em; line-height: 1.25; color: var(--sg-warn, var(--sg-text-2)); }
+.wdx .wdx-oc-limit[hidden] { display: none; }
+.wdx .wdx-oc-limit[data-wdx-state="refused"] { color: var(--sg-danger, var(--sg-text-2)); }
+.wdx .wdx-oc-add { display: flex; flex-direction: column; gap: .4rem; padding: var(--sg-space-3); border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); }
+.wdx .wdx-oc-addlabel { font-weight: 700; font-size: .9em; }
+.wdx .wdx-oc-addrow { display: flex; gap: .5rem; }
+.wdx .wdx-oc-addinput { flex: 1 1 auto; min-inline-size: 0; min-block-size: 38px; padding-inline: .6rem; border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-sm); background: var(--sg-surface-1); color: var(--sg-text-1); font: inherit; font-variant-numeric: tabular-nums; }
+.wdx .wdx-oc-addinput:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 1px; }
+.wdx .wdx-oc-addinfo { display: flex; align-items: center; gap: .6rem; }
+.wdx .wdx-oc-addinfo[hidden] { display: none; }
+.wdx .wdx-oc-addinfo .wdx-oc-pic { inline-size: 48px; block-size: 48px; flex: none; }
+.wdx .wdx-oc-addtxt { display: flex; flex-direction: column; gap: 1px; min-inline-size: 0; font-variant-numeric: tabular-nums; }
+.wdx .wdx-oc-sub { font-size: .78em; color: var(--sg-text-2); }
+/* forceunlock-165: the big red warning shown where a user forces a piece the game did not give them. The red is the
+   project's existing danger token (--sg-sign-red), not a new colour, matching the Outfit editor's .callout.danger. */
+.wdx .wdx-oc-force-warn { display: block; padding: .7rem .85rem; border-radius: var(--sg-radius-md); border: 1px solid var(--sg-sign-red); background: rgb(243 65 60 / .12); color: var(--sg-text-1); font-size: .85em; line-height: 1.5; }
+.wdx .wdx-oc-force-head { display: block; margin-block-end: .3rem; font-weight: 700; color: var(--sg-sign-red-text); }
+.wdx .wdx-oc-force-body { display: block; color: var(--sg-text-2); }
+@media (forced-colors: active) {
+  .wdx .wdx-oc-charb.wdx-is-on, .wdx .wdx-oc-chip.wdx-is-on { outline: 2px solid Highlight; outline-offset: -2px; }
+  .wdx .wdx-oc-force-warn { border: 2px solid; }
+}

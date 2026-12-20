@@ -1,0 +1,233 @@
+outfit_id	look_index	mission_title	mission_id	chapter	grade
+3ba7edf3	0				unknown
+b6bde855	1	Gone Fishing	int_chase	1	confirmed
+88e30ca0	2	Gone Fishing	int_chase	1	confirmed
+ec4bd370	3				unknown
+08d086cd	4	Gone Fishing	int_chase	1	confirmed
+53ed1d01	5				unknown
+8227f976	6	Maritime Disputes	csc_trh_plane	side	confirmed
+6f79d41a	7				unknown
+1dbcb0a1	8	Coming Home	int_priso	1	confirmed
+066805b4	9				unknown
+1475a1cf	10	Coming Home	int_priso	1	confirmed
+30e2daa9	11	Day Release	bil_fun	1	confirmed
+b2985e12	12	Day Release	bil_fun	1	confirmed
+c0eefabf	13	Day Release	bil_fun	1	confirmed
+4c8591ee	14	Day Release	bil_fun	1	confirmed
+6a1ccd1c	15	Day Release	bil_fun	1	confirmed
+e7eb48b7	16	Day Release	bil_fun	1	confirmed
+f5a5642b	17	Tourist Trap	bil_pick	1	confirmed
+854b0378	18	Tourist Trap	bil_pick	1	confirmed
+e3dfc3d0	19	Discharge Time	bil_wheel	1	confirmed
+2e35587a	20	What's in the Bag?	mtl_wake	2	confirmed
+4072fcf5	21				unknown
+da5230b5	22	Swamped	int_air	1	confirmed
+bcc178d8	23	Breakfast Run	mtl_mont	2	confirmed
+f5a66aa1	24				unknown
+ba79f101	25				unknown
+acf655fe	26	Tourist Trap	bil_pick	1	confirmed
+d8ef3133	27				unknown
+27a1ce9f	28				unknown
+158f2a7a	29	Island Dreams	csc_trh_chart	1	confirmed
+442c87b4	30				unknown
+80f7fbae	31				unknown
+534ea05c	32				unknown
+09923ba7	33	Coming Home	int_priso	1	confirmed
+5bd0602e	34	The Cartel Heist	ban_final	3	confirmed
+304e092a	35	The Cartel Heist	ban_final	3	confirmed
+3cf12270	36	The Cartel Heist	ban_final	3	confirmed
+695b4a1d	37	Thrillbillies	mtl_mud	2	confirmed
+872f36eb	38				unknown
+a1676b5b	39				unknown
+2d3407be	40	Party Hard	mny_party	4	confirmed
+3c7f2654	41	Party Hard	mny_party	4	confirmed
+0fbb4d21	42				unknown
+e9687b60	43	Afternoon Delight	mtl_cont	2	confirmed
+8ce215d2	44				unknown
+f1420fd7	45				unknown
+ff83ac5a	46				unknown
+ca67438e	47				unknown
+bc54a769	48				unknown
+b51b98f7	49				unknown
+a6b3fc24	50	Meet the Heders	rob_veh	3	confirmed
+974e5d59	51				unknown
+8820befe	52	Couples Tattoo	ho_par_tattoo	side	confirmed
+eb178332	53				unknown
+1bcee700	54				unknown
+ed818a66	55				unknown
+ffbc2edb	56				unknown
+d057d023	57				unknown
+e28d748e	58				unknown
+b4d21918	59				unknown
+36249bc7	60				unknown
+248d7e45	61	Child's Play	mny_kidnp	4	confirmed
+12cddac6	62				unknown
+b98c283c	63	Headliners	clb_party	4	confirmed
+fea1b266	64				unknown
+61ec757a	65	VCIA Takedown	air_final	4	confirmed
+501ad1d7	66				unknown
+eb5a0837	67	Dirty Work	air_gang	4	confirmed
+feebaf5a	68	Too Much Baggage	air_scope	4	confirmed
+07d2c128	69				unknown
+19616445	70	Making Gainz	air_train	4	confirmed
+b47e9a81	71				unknown
+c3d4392c	72				unknown
+d1015386	73	Adventures in Babysitting	mny_escrt	4	confirmed
+b9762a6c	74	Making Gainz	air_train	4	confirmed
+1fbff6fe	75	Making Gainz	air_train	4	confirmed
+daed6d5a	76	Making Gainz	air_train	4	confirmed
+811ab9b2	77	Starting From Zero	bil_confr	5	confirmed
+6657842c	78	Starting From Zero	bil_confr	5	confirmed
+9de8734d	79				unknown
+943a5ff1	80				unknown
+7f513617	81				unknown
+730b1d8b	82				unknown
+f2cee988	83				unknown
+72fb69e3	84	Protective Custody	bil_preci	5	confirmed
+6039445f	85	Protective Custody	bil_preci	5	confirmed
+bb31fa4f	86	Delivery Method	air_hack	4	confirmed
+5c61bcac	87	Ocean Beach	mny_hotel	4	confirmed
+4a1c1821	88				unknown
+66bad15e	89				unknown
+e35dcaa6	90				unknown
+4dce9e62	91	Making Gainz	air_train	4	confirmed
+2ff562e4	92	Afternoon Delight	mtl_cont	2	confirmed
+03460986	93				unknown
+1480abfb	94	Tourist Trap	bil_pick	1	confirmed
+e5d8ceac	95				unknown
+76ecf0d2	96				unknown
+a360c9b9	97				unknown
+a8d7580a	98	Building a Life	com_sfh_fltpk	1	confirmed
+28055664	99	Building a Life	com_sfh_fltpk	1	confirmed
+32506afa	100	Building a Life	com_sfh_fltpk	1	confirmed
+c3190c8d	101	Building a Life	com_sfh_fltpk	1	confirmed
+cd6b2131	102	Building a Life	com_sfh_fltpk	1	confirmed
+50cea7f6	103	Building a Life	com_sfh_fltpk	1	confirmed
+7a8dfb74	104	Building a Life	com_sfh_fltpk	1	confirmed
+094c98f3	105	Building a Life	com_sfh_fltpk	1	confirmed
+1b123c7e	106	Building a Life	com_sfh_fltpk	1	confirmed
+90e5a823	107	Building a Life	com_sfh_fltpk	1	confirmed
+31ca689a	108	Building a Life	com_sfh_fltpk	1	confirmed
+b02f6562	109				unknown
+9e74c1ed	110	Hey Arnold!	com_kbos_radr	1	confirmed
+5a933a2b	111				unknown
+492e1761	112	Breakfast Run	mtl_mont	2	confirmed
+a0cd46c2	113	Breakfast Run	mtl_mont	2	confirmed
+b3126b4c	114	Breakfast Run	mtl_mont	2	confirmed
+4d111f4b	115		mtl_give	2	unknown
+4f29237b	116	Breakfast Run	mtl_mont	2	confirmed
+f658f1d8	117	Breakfast Run	mtl_mont	2	confirmed
+95ee3468	118	Breakfast Run	mtl_mont	2	confirmed
+141cb0c3	119	Breakfast Run	mtl_mont	2	confirmed
+0b5a9f3f	120				unknown
+7991fbac	121				unknown
+5ed4c632	122	Operation Savage Glory	coa_ship	5	confirmed
+e168cb58	123	Operation Savage Glory	coa_raid_rstr	5	confirmed
+33f8707a	124				unknown
+40720829	125				unknown
+5df8c336	126	Making Gainz	air_train	4	confirmed
+4358118d	127	Making Gainz	air_train	4	confirmed
+5435afb0	128				unknown
+59ca6a5b	129				unknown
+c2ccbdc6	130	The Cartel Heist	ban_final	3	confirmed
+2b8603dd	131				unknown
+745420d6	132	The Cartel Heist	ban_final	3	confirmed
+cd46c764	133	The Cartel Heist	ban_final	3	confirmed
+cf674f1d	134	The Cartel Heist	ban_final	3	confirmed
+97ca5fe4	135	The Cartel Heist	ban_final	3	confirmed
+25837b48	136				unknown
+64637823	137	Catching a Whale	csc_stu_plane	side	confirmed
+b34e15f7	138	The AudaCity	csc_stu_party	side	confirmed
+e66c6d2a	139	Safe Word	ban_safe	3	confirmed
+34be8d19	140				unknown
+a8d0753f	141				unknown
+770c91b8	142				unknown
+c35c2a56	143				unknown
+9947d62e	144				unknown
+de99e0d1	145				unknown
+fb2f99fc	146				unknown
+a88c7397	147	Fresh Evidence	clb_evi	4	confirmed
+7a719762	148	The AudaCity	csc_stu_party	side	confirmed
+cc393af0	149				unknown
+9e935fa5	150				unknown
+39149815	151	Bird in the Hand	coa_helis	5	confirmed
+e7a97530	152				unknown
+d9d8598e	153				unknown
+068a31c5	154				unknown
+fcfd9eb8	155	Afternoon Delight	mtl_cont	2	confirmed
+32f68aa1	156				unknown
+592fd713	157	VCIA Takedown	air_final	4	confirmed
+8f7dc3ae	158				unknown
+41bb282a	159				unknown
+6ff08494	160				unknown
+9e9761e1	161				unknown
+05993367	162				unknown
+1773d71c	163				unknown
+95875345	164				unknown
+a749f6ca	165				unknown
+390b1a4e	166	The Cartel Heist	ban_final	3	confirmed
+4ac6bdc5	167	Play Nurse	mtl_check	2	confirmed
+cc70c113	168				unknown
+de35649c	169				unknown
+70208878	170				unknown
+85d8b3e8	171				unknown
+fa5c9bce	172	Recalibration	ho_par_keyco	1	confirmed
+6d0f8136	173				unknown
+dea6e463	174	Fresh Evidence	clb_evi	4	confirmed
+d07dc811	175				unknown
+c3d4392c	176				unknown
+d1015386	177	Adventures in Babysitting	mny_escrt	4	confirmed
+c2b72c84	178	Sunset	rob_death	5	confirmed
+425babcf	179	Flashback scenes	fbk_stry000		confirmed
+32cd0cb2	180	Flashback scenes	fbk_stry000		confirmed
+95d7d2c6	181	Flashback scenes	fbk_stry000		confirmed
+881e3753	182	Flashback scenes	fbk_stry000		confirmed
+df2a68ca	183	Mall Rats	csc_drt_mall	side	confirmed
+d5805576	184	The End of the Road	bil_pent	5	confirmed
+59735d5e	185	The End of the Road	bil_pent	5	confirmed
+07503915	186	The End of the Road	bil_pent	5	confirmed
+1e1966a7	187				unknown
+0bd9c228	188				unknown
+8ced4451	189	Flashback scenes	fbk_stry000		confirmed
+42a5afc3	190				unknown
+31a30dbe	191				unknown
+5f60e939	192	Making Gainz	air_train	4	confirmed
+aab0fe98	193	Bird in the Hand	coa_helis	5	confirmed
+986f5a15	194	The End of the Road	bil_pent_rstr	5	confirmed
+ad5d8411	195				unknown
+bd23239c	196	The End of the Road	bil_pent_rstr	5	confirmed
+d2da4f0a	197				unknown
+e098ea87	198	The End of the Road	bil_pent_rstr	5	confirmed
+f6609616	199	The End of the Road	bil_pent_rstr	5	confirmed
+049b328b	200				unknown
+1aec5f2d	201	The End of the Road	bil_pent_rstr	5	confirmed
+293dfbd0	202	The End of the Road	bil_pent_rstr	5	confirmed
+6daf87a6	203	The End of the Road	bil_pent_rstr	5	confirmed
+9715da72	204	The End of the Road	bil_pent_rstr	5	confirmed
+efcc0bf1	205				unknown
+2176ef46	206	The End of the Road	bil_pent_rstr	5	confirmed
+10694d2b	207				unknown
+3a8aa171	208				unknown
+d21d5094	209				unknown
+05673727	210				unknown
+bdd802bd	211	Tourist Trap	bil_pick	1	confirmed
+db133d33	212	Breakfast Run	mtl_mont	2	confirmed
+ea19db40	213	Credit Check	rob_bank	3	confirmed
+f85ff7cc	214				unknown
+929f2c4c	215				unknown
+a0ddc8c9	216	The End of the Road	bil_pent_rstr	5	confirmed
+af36e57b	217	Protective Custody	bil_preci	5	confirmed
+3d7781fe	218				unknown
+9ac4c037	219	The End of the Road	bil_pent_rstr	5	confirmed
+b17fedad	220				unknown
+9610b6cf	221	Operation Savage Glory	coa_raid_rstr	5	confirmed
+e3fdd2a8	222	Tourist Trap	bil_pick	1	confirmed
+fa8bffc4	223				unknown
+cd0a24c1	224				unknown
+1ae34076	225				unknown
+2d0de4cb	226				unknown
+facc0048	227				unknown
+890e1ed2	228				unknown
+938433be	229				unknown
+b71a7782	230				unknown
+90892a60	231				unknown

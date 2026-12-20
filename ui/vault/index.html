@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="vault-token" content="__SESSION_TOKEN__">
+<title>Save Vault 3.0 — Snapshot library</title><link rel="stylesheet" href="/vault/style.css"><script src="/vault/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span></span><span><b>Save Vault</b><small>Snapshot library</small></span></a>
+  <a class="nav editor-return" href="/"><span class="nav-icon">←</span>Full story editor</a><div class="side-label">Save library</div>
+  <nav aria-label="Workspace">
+    <button data-filter="All" class="nav active"><span class="nav-icon">▦</span>All slots <span id="allCount" class="nav-count">0</span></button>
+    <button data-filter="PS5" class="nav"><span class="platform-icon ps-icon">PS</span>PlayStation 5<span id="psCount" class="nav-count">0</span></button>
+    <button data-filter="Xbox Series X|S" class="nav"><span class="platform-icon xb-icon">XB</span>Xbox Series X|S<span id="xbCount" class="nav-count">0</span></button>
+  </nav>
+  <div class="side-guide"><div class="side-label">Console transfers</div><button id="guideBtn" class="nav"><span class="nav-icon">↗</span>Transfer guide</button></div>
+  <div class="side-foot"><span class="shield">✓</span> <div>Local files only<small>No console or account connection</small></div></div>
+</aside>
+<main>
+  <header><div><p class="eyebrow">Workspace / Library</p><h1>Snapshot Vault</h1><p class="subtitle">Manage save slots, transfer snapshots and restore earlier versions.</p></div><div class="actions"><button id="compareLabBtn" class="secondary">Compare saves</button><button id="batchLabBtn" class="secondary">Batch edit</button><button id="captureBtn" class="secondary">Capture open save</button><button id="importPackBtn" class="secondary">Import backup</button><button id="importBtn" class="primary"><span>+</span> Import save</button></div></header>
+  <div class="stats"><div class="stat"><span>Saved slots</span><strong id="slotTotal">0</strong><small>Across both platforms</small></div><div class="stat"><span>Unique payload storage</span><strong id="storageTotal">0 B</strong><small>Deduplicated by hash</small></div><div class="stat"><span>Console connectivity</span><strong class="offline-value">Offline</strong><small>Local-only operations</small></div></div>
+  <div class="workgrid">
+    <section class="panel library-panel">
+      <div class="panel-head"><div><h2>Save slots</h2><p id="resultCount">No slots yet</p></div><input type="search" id="search" placeholder="Search saves" aria-label="Search save slots"></div>
+      <div id="slotList" class="slot-list" aria-live="polite"></div>
+    </section>
+    <section class="panel transfer-panel">
+      <div class="panel-head"><div><h2>Slot transfer</h2><p>Copy or exchange saved snapshots</p></div></div>
+      <div class="transfer-body">
+        <label for="sourceSelect">Source slot</label><select id="sourceSelect"></select>
+        <div class="arrow-sep"><span></span><b>↓</b><span></span></div>
+        <label for="targetSelect">Destination slot</label><select id="targetSelect"></select>
+        <div class="seg" role="group" aria-label="Transfer mode"><button id="copyMode" aria-pressed="true">Copy →</button><button id="exchangeMode" aria-pressed="false">Exchange ⇄</button></div>
+        <div id="transferSummary" class="explain">Select two slots from matching platform, profile and build.</div>
+        <button class="primary wide" id="transferBtn" disabled>Review transfer</button>
+        <div class="backup-caption"><span class="indicator"></span> Previous versions retained automatically</div>
+      </div>
+    </section>
+  </div>
+  <section class="panel detail-panel">
+    <div class="panel-head"><div><h2>Snapshot details</h2><p id="detailLabel">Select a save to inspect it</p></div><div class="actions" id="detailActions" hidden><button id="fullEditBtn" class="primary">Open full editor</button><button id="editorBtn" class="primary">Edit story save</button><button id="verifyBtn" class="secondary">Verify SHA-256</button><button id="renameBtn" class="secondary">Rename</button><button id="branchBtn" class="secondary">Duplicate</button></div></div>
+    <div id="detailEmpty" class="small-empty">File inventory, hashes and version history appear here.</div>
+    <div id="details" hidden>
+      <div id="meta" class="metadata"></div>
+      <div id="verification" class="verify-status" hidden></div>
+      <div class="tabs" role="group" aria-label="Snapshot view"><button id="filesTab" aria-pressed="true">Files</button><button id="historyTab" aria-pressed="false">Version history</button></div>
+      <div id="detailTable" class="scroll-table"></div>
+      <div class="download-row"><button id="exportRawBtn" class="secondary">Export snapshot bytes ↓</button><button id="exportPackBtn" class="primary">Download backup ↓</button></div>
+    </div>
+  </section>
+<footer class="vault-legal">Unofficial modified version. Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">https://github.com/NotHGM/save-garage</a>)</footer>
+</main>
+</div>
+<dialog id="modal"><div class="modal-top"><h2 id="modalTitle"></h2><button id="closeModal" class="secondary icon-button" aria-label="Close">×</button></div><div id="modalContent"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

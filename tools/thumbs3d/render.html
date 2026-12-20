@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+     The page tools/thumbs3d/render.mjs drives: renders one garment at a time with the app's own viewer (ui/viewer3d.js). -->
+<html><head><meta charset="utf-8"><title>thumbs3d</title>
+<script type="importmap">{"imports": {"three": "/ui/vendor/three/build/three.module.min.js", "three/addons/": "/ui/vendor/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:transparent}#h{width:256px;height:256px;position:relative}</style></head>
+<body><div id="h"></div><div id="hh" style="width:256px;height:256px;position:relative"></div><div id="nh" style="width:256px;height:256px;position:relative"></div>
+<script type="module">
+import * as THREE from 'three';
+import {Viewer} from '/ui/viewer3d.js';
+const v = new Viewer(document.getElementById('h'), {view: [0.18, 0.12, 1], quality: 'hd', floor: false, lights: 'studio'});
+v.renderer.setPixelRatio(1);
+v.resize();
+// one garment, framed on its own; the picture as WebP (transparent background)
+window.thumb = async (file, tint = null) => {
+  const obj = await v.show({url: '/assets/' + file, meshopt: true});
+  // a colourway of a shared model (colours_baked false): its colour on the neutral fabric, as the page's tint does
+  // (on copies of the materials, so the viewer's cached model keeps its own)
+  if (tint) obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+    for (const m of [].concat(o.material)) if (m.color) { m.color.setRGB(tint[0] / 255, tint[1] / 255, tint[2] / 255, THREE.SRGBColorSpace); m.needsUpdate = true; }
+  });
+  v.zoom(0.9);
+  v.render();
+  return v.renderer.domElement.toDataURL('image/webp', 0.86);
+};
+// a hairstyle (render.mjs --hair) on its character's bare head, framed on the head and the hair from the front
+const hv = new Viewer(document.getElementById('hh'), {view: [0.7, 0.1, 1], quality: 'hd', floor: false, lights: 'studio'});
+hv.renderer.setPixelRatio(1);
+hv.resize();
+let hb = '';
+window.hairThumb = async ({base, file, layers, layer, hides}) => {
+  if (hb !== base) { await hv.loadBase({url: '/assets/' + base, meshopt: true}, {meshLayers: layers}); hb = base; }
+  await hv.setSlot('hair', {url: '/assets/' + file, meshopt: true}, {layer, hides});
+  hv.cull();
+  hv.root.updateMatrixWorld(true);
+  // head and shoulders: centred a little above the head bone (the top of the neck), about 0.5 m across
+  const hd = hv.base.bones.get('SKEL_Head');
+  const c = hd ? hd.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.1, 0))
+    : new THREE.Box3().setFromObject(hv.base.root).getCenter(new THREE.Vector3());
+  const dist = 0.25 / Math.tan(THREE.MathUtils.degToRad(hv.camera.fov) / 2);
+  hv.camera.near = dist / 50; hv.camera.far = dist * 10; hv.camera.updateProjectionMatrix();
+  hv.controls.minDistance = 0; hv.controls.maxDistance = Infinity;
+  hv.camera.position.copy(c).addScaledVector(hv.view, dist);
+  hv.controls.target.copy(c); hv.controls.update();
+  hv.render();
+  return hv.renderer.domElement.toDataURL('image/webp', 0.86);
+};
+// 1.61.0 (render.mjs --npc): a Character look's face (the assets' NPC models, npc/index.json): its base and strand hair,
+// head and shoulders from the front three-quarter, the same framing for every face, the studio lights
+const nv = new Viewer(document.getElementById('nh'), {view: [0.55, 0.06, 1], quality: 'hd', floor: false, lights: 'studio'});
+nv.renderer.setPixelRatio(1);
+nv.resize();
+window.npcThumb = async ({base, hair, layers}) => {
+  await nv.loadBase({url: '/assets/' + base, meshopt: true}, {meshLayers: layers || {}});
+  if (hair) await nv.setSlot('hair', {url: '/assets/' + hair, meshopt: true}, {});
+  else nv.removeSlot?.('hair');
+  nv.cull();
+  nv.root.updateMatrixWorld(true);
+  const hd = nv.base.bones.get('SKEL_Head');
+  const c = hd ? hd.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.06, 0))
+    : new THREE.Box3().setFromObject(nv.base.root).getCenter(new THREE.Vector3());
+  const dist = 0.19 / Math.tan(THREE.MathUtils.degToRad(nv.camera.fov) / 2);
+  nv.camera.near = dist / 50; nv.camera.far = dist * 10; nv.camera.updateProjectionMatrix();
+  nv.controls.minDistance = 0; nv.controls.maxDistance = Infinity;
+  nv.camera.position.copy(c).addScaledVector(nv.view, dist);
+  nv.controls.target.copy(c); nv.controls.update();
+  nv.render();
+  return nv.renderer.domElement.toDataURL('image/webp', 0.86);
+};
+document.title = 'READY';
+</script></body></html>

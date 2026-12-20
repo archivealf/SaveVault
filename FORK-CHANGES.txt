@@ -1,0 +1,28 @@
+Save Vault 2.1, modified source version (20 December 2026)
+Upstream NotHGM/save-garage commit 60c7546279557b72b93d5385a8674f98139f04a2, app 1.66.0
+
+- engine/app.py: add guarded local archive endpoints; isolate default fork desktop data.
+- engine/savevault_bridge: integrate v1.1 Vault database, editor and API adapter.
+- ui/vault: existing Vault client plus capture/open bridge.
+- ui/index.html, ui/app.js, ui/vault-fork.css: distinct brand, credits, navigation and palette.
+- ui/art: original neutral placeholders replace non-GPL images and original wordmark/icon.
+- Non-GPL promotional art/screens and upstream desktop marks removed from assets, docs/media and desktop.
+- launch.py, Start-* scripts: source launchers with per-session authentication and a dedicated runtime folder.
+- README.md: fork-specific setup, limits and attribution; upstream README retained as UPSTREAM-README.md.
+- tests/test_savevault_bridge.py: new bridge integration tests.
+- No build.json, release token, service credentials or live save data included. The upstream's native transfer modules are unchanged.
+- Source launcher takes an exclusive per-runtime lock and ties the engine lifetime to its launcher.
+- tests/test_xbox_cloud.py: original README assertions now read UPSTREAM-README.md, preserving the assertions after documentation relocation.
+- Upstream GitHub release workflow configuration omitted so this fork cannot accidentally publish under upstream release automation.
+
+2.1 changes (20 December 2026):
+- Rebuilt main index shell, sidebar and settings toolbar; moved the real module tabs into the sidebar.
+- Added ui/save-vault-studio.css, redesigned default palette, typography, cards, workflows and responsive layouts.
+- Redesigned ui/vault/index.html and style.css to match; retained archive app.js and all engine files byte-for-byte.
+- Original fork icon/wordmark updated, upstream source attribution retained.
+- Updated navigation and browser tests to check the new UI and preserve all section IDs.
+
+3.0: snapshot revision comparison with SHA-256, paginated hex and supported field
+position comparison; atomic multi-slot JSAV edit with revision guards and history;
+Windows shared-path launcher and incomplete virtual-environment repair. Existing
+console workflows and garage modules retained. See TEST-RESULTS-3.0.txt.

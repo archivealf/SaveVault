@@ -1,0 +1,4 @@
+2.2 standalone rebuild
+Garage regression tests: 49 passed, 28 skipped.
+JavaScript syntax and launcher Python syntax checked.
+No live console or first-boot Windows installation tested.

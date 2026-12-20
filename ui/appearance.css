@@ -1,0 +1,320 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
+/* Display (ui/appearance.js): an optional light theme and larger interface text, picked from the Display button in the
+   top bar. ui/appearance.js puts the choice on <html> as data-theme="light" (Light, or System on a light system) and
+   data-text-size="125" | "150" | "175" | "200". Dark and 100% set no attribute, so nothing in this file changes the page
+   unless something is chosen: the night theme stays the default, exactly as it was.
+
+   Light is tokens.css's day palette (ink text, the sunset's deep magenta for words) on clean off-white surfaces, not
+   an inversion of night: the semantic tokens are remapped, never a filter over the page. The sunset stays the one warm
+   light (primary buttons, edit counts, the horizon). The top bar and other places that sit on the game's art keep the
+   night tokens, because their words are drawn on the art's dark scrims. Game colours (paint, liveries, clothing
+   swatches, hair and tattoo colours, the 3D models, the map art) come from the game's own values in inline styles and
+   textures, which no token reaches, so they keep their real colours.
+
+   Text size scales the root font size. Nearly every size and space in the app is in rem, so text, controls, padding
+   and gaps grow together, and lines wrap as they would in a narrower window. Nothing is transformed or zoomed. */
+
+/* ================================================================ light: the tokens */
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* the primitives the app also uses directly as words, darkened to read on light */
+  --sg-shell: #1f1c3f;
+  --sg-haze: #46426a;
+  --sg-smoke: #5a5679;
+  --sg-flamingo: #b0004f;
+  --sg-sun-gold: #835000;
+  --sg-orchid: #7434b8;
+  --sg-lagoon: #00706b;
+  --sg-cash: #11703d;
+  --sg-night-700: #c9c1c7;         /* scroll bar thumbs */
+  --sg-night-950: #efe9e8;         /* the sunken wells some panels draw with it directly */
+  --sg-border-1: rgb(31 28 63 / .12);   /* named, with a night fallback, by the trunk editor (styles.css .gtr-*) */
+  --sg-border-2: rgb(31 28 63 / .18);
+  /* road signs: the fills reach 3:1 and the words 4.5:1 on every light surface */
+  --sg-sign-green: #1f8a4c;        --sg-sign-green-text: #136b3a;
+  --sg-sign-yellow: #a87a00;       --sg-sign-yellow-text: #765300;
+  --sg-sign-red: #d0312c;          --sg-sign-red-text: #b0201a;
+
+  /* surfaces: a warm off-white page, white cards, a quiet rose-grey for raised and pressed */
+  --sg-bg: #f7f4f1;
+  --sg-surface-1: #ffffff;
+  --sg-surface-2: #f3eeec;
+  --sg-surface-3: #e9e1e4;
+  --sg-surface-sunken: #efe9e8;
+
+  --sg-text-1: #1f1c3f;            /* 14.8:1 on the page */
+  --sg-text-2: #46426a;            /* 7.3:1 or better on every light surface */
+  --sg-text-3: #5a5679;            /* 5.4:1 or better */
+  --sg-text-accent: #b0004f;       /* 5.5:1 or better */
+  --sg-text-projected: #835000;    /* 5.2:1 or better */
+
+  --sg-line-1: rgb(31 28 63 / .09);
+  --sg-line-2: rgb(31 28 63 / .16);
+  --sg-line-control: rgb(31 28 63 / .55);   /* 3.4:1 or better on every light surface */
+  --sg-focus: #b0004f;
+
+  --sg-accent-solid: #d8364a;
+  --sg-changed: #d8364a;
+  --sg-tube-off: rgb(31 28 63 / .18);
+
+  --sg-input-bg: #ffffff;
+  --sg-input-border-hover: rgb(31 28 63 / .75);
+  --sg-bar-bg: rgb(255 255 255 / .97);
+
+  /* warm, hue-matched shadows, as tokens.css's day: light throws rose-violet shade, never grey */
+  --sg-elev-1: 0 1px 2px rgb(120 40 70 / .1), 0 8px 22px -10px rgb(120 40 70 / .18);
+  --sg-elev-2: 0 2px 6px rgb(120 40 70 / .1), 0 18px 40px -14px rgb(120 40 70 / .24);
+  --sg-elev-3: 0 6px 14px rgb(120 40 70 / .12), 0 32px 70px -20px rgb(120 40 70 / .3);
+  --sg-elev-bar: 0 -1px 0 rgb(31 28 63 / .08), 0 -16px 40px -16px rgb(120 40 70 / .28);
+  --sg-image-outline: rgb(31 28 63 / .12);
+  --sg-scrim-floor: linear-gradient(0deg, var(--sg-bg) 0%, var(--sg-bg) 12%, rgb(247 244 241 / .55) 26%, rgb(247 244 241 / 0) 40%);
+}
+
+/* ================================================================ light with a colour-vision set (ui/colour-vision.css)
+   Each set's colours were made for night surfaces; these are the same hues darkened for light ones, chosen with
+   tests/colourvision_math.py as the night sets were: ok, waiting and problem stay apart under the vision each set is
+   for (CIEDE2000 after the Machado 2009 simulation), and reach 3:1 (shapes) and 4.5:1 (words) on every light surface
+   (tests/test_appearance.py checks both). Listed after the light tokens and more specific, so they win over both. */
+:root[data-theme="light"][data-cv="protanopia"] {
+  --sg-sign-green: #2a7cfa;  --sg-sign-green-text: #325bd6;
+  --sg-sign-yellow: #997f04; --sg-sign-yellow-text: #776303;
+  --sg-sign-red: #c3003e;    --sg-sign-red-text: #be1859;
+}
+:root[data-theme="light"][data-cv="deuteranopia"] {
+  --sg-sign-green: #2a7cfa;  --sg-sign-green-text: #325bd6;
+  --sg-sign-yellow: #aa7600; --sg-sign-yellow-text: #855c00;
+  --sg-sign-red: #881140;    --sg-sign-red-text: #80103c;
+}
+:root[data-theme="light"][data-cv="tritanopia"] {
+  --sg-sign-green: #2a7cfa;  --sg-sign-green-text: #325bd6;
+  --sg-sign-yellow: #8f7e29; --sg-sign-yellow-text: #776303;
+  --sg-sign-red: #d9283f;    --sg-sign-red-text: #c80040;
+}
+/* High contrast on light: white surfaces, black words, strong lines and controls, a blue focus ring */
+:root[data-theme="light"][data-cv="high-contrast"] {
+  --sg-bg: #ffffff;
+  --sg-surface-1: #ffffff;
+  --sg-surface-2: #f4f4f6;
+  --sg-surface-3: #e6e6ec;
+  --sg-surface-sunken: #ffffff;
+  --sg-text-1: #000000;
+  --sg-text-2: #17151f;
+  --sg-text-3: #2b2838;
+  --sg-text-accent: #8a003c;
+  --sg-line-1: rgb(0 0 0 / .35);
+  --sg-line-2: rgb(0 0 0 / .6);
+  --sg-line-control: rgb(0 0 0 / .85);
+  --sg-input-border-hover: #000000;
+  --sg-tube-off: rgb(0 0 0 / .45);
+  --sg-focus: #0033cc;
+  --sg-bar-bg: #ffffff;
+  --sg-sign-green: #2a7cfa;  --sg-sign-green-text: #325bd6;
+  --sg-sign-yellow: #997f04; --sg-sign-yellow-text: #776303;
+  --sg-sign-red: #881140;    --sg-sign-red-text: #80103c;
+  --sg-cv-select: #000000;
+}
+/* the Colours dialog's previews: each set as it looks on light (ui/colour-vision.css draws the night colours) */
+:root[data-theme="light"] .cv-swatch[data-set="default"] i.ok { --c: #1f8a4c; } :root[data-theme="light"] .cv-swatch[data-set="default"] i.wait { --c: #a87a00; } :root[data-theme="light"] .cv-swatch[data-set="default"] i.bad { --c: #d0312c; }
+:root[data-theme="light"] .cv-swatch[data-set="protanopia"] i.ok { --c: #2a7cfa; } :root[data-theme="light"] .cv-swatch[data-set="protanopia"] i.wait { --c: #997f04; } :root[data-theme="light"] .cv-swatch[data-set="protanopia"] i.bad { --c: #c3003e; }
+:root[data-theme="light"] .cv-swatch[data-set="deuteranopia"] i.ok { --c: #2a7cfa; } :root[data-theme="light"] .cv-swatch[data-set="deuteranopia"] i.wait { --c: #aa7600; } :root[data-theme="light"] .cv-swatch[data-set="deuteranopia"] i.bad { --c: #881140; }
+:root[data-theme="light"] .cv-swatch[data-set="tritanopia"] i.ok { --c: #2a7cfa; } :root[data-theme="light"] .cv-swatch[data-set="tritanopia"] i.wait { --c: #8f7e29; } :root[data-theme="light"] .cv-swatch[data-set="tritanopia"] i.bad { --c: #d9283f; }
+:root[data-theme="light"] .cv-swatch[data-set="high-contrast"] i.ok { --c: #2a7cfa; } :root[data-theme="light"] .cv-swatch[data-set="high-contrast"] i.wait { --c: #997f04; } :root[data-theme="light"] .cv-swatch[data-set="high-contrast"] i.bad { --c: #881140; }
+
+/* ================================================================ light: the places on the game's art stay night
+   The top bar, the BuckMe card, the 3D stages and the buttons, badges and captions drawn over pictures and 3D views:
+   their words sit on the art's dark scrims or on a dark stage, so they keep the night tokens whatever the page around
+   them uses. A dark stage also shows the game's models, paint and clothing the way the game lights them. */
+:root[data-theme="light"] :is(.mast, .bank-face, .bank-tuck, .passed, .pic-zoom, .wd-zoom-hint, .wd-who-card, .ga-vcard-media,
+  .ga-vcard-badges, .ga-card-badges, .ga-spot-badge, .ga3-gcard-pic, .w3e-view, .w3e-fav, .wdx-stage, .of-card-media, .opv-3d-view, .st-view,
+  .st-rz-cap, .mm-pick, .tpm-layer) {
+  color-scheme: dark;
+  --sg-shell: #f8f0e8; --sg-haze: #c4c1d8; --sg-smoke: #a29fbb;
+  --sg-flamingo: #ff93bc; --sg-sun-gold: #fbd26b; --sg-orchid: #c797fd; --sg-lagoon: #46ded6; --sg-cash: #6be49c;
+  --sg-night-700: #474168; --sg-night-950: #09081b; --sg-border-1: rgb(255 255 255 / .09); --sg-border-2: rgb(255 255 255 / .14);
+  --sg-sign-green: #35c26d; --sg-sign-green-text: #94e7b1;
+  --sg-sign-yellow: #f6d732; --sg-sign-yellow-text: #f6e281;
+  --sg-sign-red: #f3413c; --sg-sign-red-text: #fba8a0;
+  --sg-bg: #100f27; --sg-surface-1: #1a1734; --sg-surface-2: #252142; --sg-surface-3: #302b50; --sg-surface-sunken: #09081b;
+  --sg-text-1: #f8f0e8; --sg-text-2: #c4c1d8; --sg-text-3: #a29fbb; --sg-text-accent: #ff93bc; --sg-text-projected: #fbd26b;
+  --sg-line-1: rgb(255 255 255 / .08); --sg-line-2: rgb(255 255 255 / .14); --sg-line-control: rgb(255 255 255 / .36);
+  --sg-focus: #ff689b; --sg-accent-solid: #fd5d62; --sg-changed: #fd5d62; --sg-tube-off: rgb(255 255 255 / .14);
+  --sg-input-bg: #09081b; --sg-input-border-hover: rgb(255 255 255 / .5); --sg-bar-bg: rgb(26 23 52 / .97);
+  --sg-elev-1: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(3 2 14 / .5), 0 8px 20px -6px rgb(3 2 14 / .5);
+  --sg-elev-2: inset 0 1px 0 rgb(255 255 255 / .06), 0 2px 6px rgb(3 2 14 / .45), 0 18px 40px -10px rgb(3 2 14 / .65);
+  --sg-elev-3: inset 0 1px 0 rgb(255 255 255 / .07), 0 6px 14px rgb(3 2 14 / .5), 0 32px 80px -16px rgb(3 2 14 / .75);
+  --sg-elev-bar: 0 -1px 0 rgb(255 255 255 / .06), 0 -20px 44px -14px rgb(3 2 14 / .8);
+  --sg-image-outline: rgb(255 255 255 / .1);
+  /* tokens.css's roles built on the ones above resolve where they are declared (on <html>), so they are named again */
+  --sg-ok: var(--sg-sign-green); --sg-wait: var(--sg-sign-yellow); --sg-bad: var(--sg-sign-red);
+  --sg-input-border: var(--sg-line-control); --sg-input-border-focus: var(--sg-focus); --sg-input-border-invalid: var(--sg-sign-red);
+  --sg-tube-lucia: var(--sg-orchid); --sg-tube-jason: var(--sg-lagoon);
+}
+/* ...and with a colour-vision set chosen, the same places keep that set's night colours (ui/colour-vision.css) */
+:root[data-theme="light"][data-cv="protanopia"] :is(.mast, .bank-face, .bank-tuck, .passed, .pic-zoom, .wd-zoom-hint, .wd-who-card, .ga-vcard-media,
+  .ga-vcard-badges, .ga-card-badges, .ga-spot-badge, .ga3-gcard-pic, .w3e-view, .w3e-fav, .wdx-stage, .of-card-media, .opv-3d-view, .st-view,
+  .st-rz-cap, .mm-pick, .tpm-layer) {
+  --sg-sign-green: #4ea8ff; --sg-sign-green-text: #b4d8ff; --sg-sign-yellow: #ffe14a; --sg-sign-yellow-text: #fff3b0;
+  --sg-sign-red: #ff5a00; --sg-sign-red-text: #ff8f4d; --sg-focus: #ffa8cc; --sg-cv-select: var(--sg-text-1);
+}
+:root[data-theme="light"][data-cv="deuteranopia"] :is(.mast, .bank-face, .bank-tuck, .passed, .pic-zoom, .wd-zoom-hint, .wd-who-card, .ga-vcard-media,
+  .ga-vcard-badges, .ga-card-badges, .ga-spot-badge, .ga3-gcard-pic, .w3e-view, .w3e-fav, .wdx-stage, .of-card-media, .opv-3d-view, .st-view,
+  .st-rz-cap, .mm-pick, .tpm-layer) {
+  --sg-sign-green: #5ab0ff; --sg-sign-green-text: #b8dcff; --sg-sign-yellow: #ffeb70; --sg-sign-yellow-text: #fff6c2;
+  --sg-sign-red: #e35a00; --sg-sign-red-text: #ff8c42; --sg-cv-select: var(--sg-text-1);
+}
+:root[data-theme="light"][data-cv="tritanopia"] :is(.mast, .bank-face, .bank-tuck, .passed, .pic-zoom, .wd-zoom-hint, .wd-who-card, .ga-vcard-media,
+  .ga-vcard-badges, .ga-card-badges, .ga-spot-badge, .ga3-gcard-pic, .w3e-view, .w3e-fav, .wdx-stage, .of-card-media, .opv-3d-view, .st-view,
+  .st-rz-cap, .mm-pick, .tpm-layer) {
+  --sg-sign-green: #21b9e8; --sg-sign-green-text: #a0e4ff; --sg-sign-yellow: #fff27a; --sg-sign-yellow-text: #fff8c4;
+  --sg-sign-red: #ff2f5c; --sg-sign-red-text: #ff9db2; --sg-cv-select: var(--sg-text-1);
+}
+:root[data-theme="light"][data-cv="high-contrast"] :is(.mast, .bank-face, .bank-tuck, .passed, .pic-zoom, .wd-zoom-hint, .wd-who-card, .ga-vcard-media,
+  .ga-vcard-badges, .ga-card-badges, .ga-spot-badge, .ga3-gcard-pic, .w3e-view, .w3e-fav, .wdx-stage, .of-card-media, .opv-3d-view, .st-view,
+  .st-rz-cap, .mm-pick, .tpm-layer) {
+  --sg-bg: #000000; --sg-surface-1: #0b0b14; --sg-surface-2: #16151f; --sg-surface-3: #22202e;
+  --sg-surface-sunken: #000000; --sg-text-1: #ffffff; --sg-text-2: #e8e6f2; --sg-text-3: #d4d1e6;
+  --sg-text-accent: #ffb8d4; --sg-line-1: rgb(255 255 255 / .3); --sg-line-2: rgb(255 255 255 / .55);
+  --sg-line-control: rgb(255 255 255 / .8); --sg-input-border-hover: #ffffff; --sg-tube-off: rgb(255 255 255 / .45);
+  --sg-focus: #ffff00; --sg-bar-bg: #0b0b14; --sg-sign-green: #5cc8ff; --sg-sign-green-text: #a6e0ff;
+  --sg-sign-yellow: #fff27a; --sg-sign-yellow-text: #fff8c4; --sg-sign-red: #f06800; --sg-sign-red-text: #ff8f4d;
+  --sg-cv-select: #ffffff;
+}
+/* the masthead's art fades into the page below it: into the light page, not into night */
+:root[data-theme="light"] .mast { border-bottom: 1px solid var(--sg-line-2); }
+/* the section bar at the top of a task: page chrome, so light like the page (styles.css draws it in night at 94%) */
+:root[data-theme="light"] .edit-nav { background: rgb(247 244 241 / .96); border-bottom-color: var(--sg-line-2); box-shadow: 0 8px 18px -14px rgb(120 40 70 / .35); }
+/* the unsaved-edits bar at the bottom: page chrome, so light like the page. styles.css paints it --sg-night-850 itself
+   (solid, so the page doesn't show through), which Light doesn't remap; its words are the page's, ink on Light */
+:root[data-theme="light"] .pending { background: var(--sg-surface-1); }
+/* the 100% checklist's silver and bronze medal words (styles.css draws them pale, for night): darker, on light */
+:root[data-theme="light"] .sr-range .medal--silver { color: #555a6b; }
+:root[data-theme="light"] .sr-range .medal--bronze { color: #8a4a1c; }
+/* BuckMe with no balance: Dark shows the card at 70% over the night card; over white that greys its words out of reach */
+:root[data-theme="light"] .bank.is-empty .bank-face { opacity: 1; }
+/* a character's portrait fades into its white card, as it fades into the night card in Dark, so the name under it is
+   ink on light (styles.css's .char-art::after, with the light surface) */
+:root[data-theme="light"] .char-art::after {
+  background: linear-gradient(0deg, var(--sg-surface-1) 0%, rgb(255 255 255 / .86) 22%, rgb(255 255 255 / 0) 58%),
+    var(--line) top / 100% 1px no-repeat, var(--line) bottom / 100% 1px no-repeat, var(--line) left / 1px 100% no-repeat, var(--line) right / 1px 100% no-repeat;
+}
+
+/* ================================================================ text size
+   The root font size of styles.css (16px, 18px on very wide screens) times the chosen size. */
+:root[data-text-size="125"] { font-size: calc(clamp(16px, calc(16px + (100vw - 1600px) * .0021), 18px) * 1.25); }
+:root[data-text-size="150"] { font-size: calc(clamp(16px, calc(16px + (100vw - 1600px) * .0021), 18px) * 1.5); }
+:root[data-text-size="175"] { font-size: calc(clamp(16px, calc(16px + (100vw - 1600px) * .0021), 18px) * 1.75); }
+:root[data-text-size="200"] { font-size: calc(clamp(16px, calc(16px + (100vw - 1600px) * .0021), 18px) * 2); }
+/* the text size as a number, for the few sizes styles.css gives in px */
+:root[data-text-size="125"] { --sg-text-scale: 1.25; }
+:root[data-text-size="150"] { --sg-text-scale: 1.5; }
+:root[data-text-size="175"] { --sg-text-scale: 1.75; }
+:root[data-text-size="200"] { --sg-text-scale: 2; }
+
+/* Larger text in the same window is like a narrower window, but the layouts' breakpoints are in px (and a media
+   query's em is the browser's default size, not the page's), so they don't know about it. What follows keeps every
+   size from 100% to 200% inside the window: long words may break, and columns that held their content's widest word
+   may shrink below it. Only with a size chosen: at 100% nothing here applies. */
+:root[data-text-size] body { overflow-wrap: anywhere; }
+/* the top bar: its parts are never wider than the band (it hides what goes past it), so the subtitle and the pills
+   wrap; on a narrow window the six steps go onto a second line rather than run into each other */
+:root[data-text-size] .mast-row > * { max-width: 100%; min-width: 0; }
+:root[data-text-size] :is(.pill, .mast-pill) { white-space: normal; height: auto; }
+:root[data-text-size] .steps { flex-wrap: wrap; row-gap: var(--sg-space-2); }
+:root[data-text-size] .how li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+:root[data-text-size] .pa-faces { flex-wrap: wrap; }
+:root[data-text-size] .pa-card-go { white-space: normal; }
+:root[data-text-size] .callout.signin-first > span { flex-basis: 12rem; min-width: 0; }
+/* the Play as card: one column as soon as its three parts don't fit side by side (styles.css does this under 900px) */
+@media (max-width: 1350px) { :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .pa-card { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .pa-card-go { justify-self: stretch; justify-content: center; } }
+@media (max-width: 1125px) { :root[data-text-size="125"] .pa-card { grid-template-columns: minmax(0, 1fr); }
+  :root[data-text-size="125"] .pa-card-go { justify-self: stretch; justify-content: center; } }
+/* the character card's skill rings: a second row rather than the last ring pushed out of the card */
+:root[data-text-size] .char-rings { flex-wrap: wrap; justify-content: center; }
+:root[data-text-size] .ring-lbl { flex-wrap: wrap; justify-content: center; overflow-wrap: normal; }
+@media (max-width: 860px) {
+  /* phones show each step's number alone; larger numbers keep their own width and wrap */
+  :root[data-text-size] .steps li { flex: 0 0 auto; }
+  :root[data-text-size] .steps { justify-content: space-between; }
+}
+/* a long save label (de: Automatische Speicherung) wraps inside its tag, and a saved date may break at a space */
+:root[data-text-size] .slot-tag { width: auto; max-width: 100%; white-space: normal; }
+:root[data-text-size] .saved time { white-space: normal; }
+@media (max-width: 600px) {
+  /* on a phone Help and the heart sit in the corner by the wordmark (styles.css); with larger words they would cover
+     it, so they go back in the row with the other pills */
+  :root[data-text-size] :is(#help-pill, #support-pill) { position: relative; inset: auto; }
+}
+/* a count like "2,098 of 5,792" (Wardrobe, Garage) may go onto two lines, and a number field is never wider than its
+   column (styles.css gives the money fields 12rem) */
+:root[data-text-size] .ga-stat-top .fig { white-space: normal; }
+:root[data-text-size] .cell input[type="number"] { max-width: 100%; }
+/* fields, their units and buttons, and the lists' pickers fit their column: a field's column (Money's cards), a finder's
+   picker (Completion), and the Garage's build presets and plates (sized by their longest car name otherwise) */
+:root[data-text-size] .cell { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+:root[data-text-size] .with-unit { min-width: 0; max-width: 100%; }
+:root[data-text-size] .with-unit input { min-width: 0; }
+:root[data-text-size] .finder > label { min-width: 0; max-width: 100%; }
+:root[data-text-size] select { min-width: 0; }
+:root[data-text-size] :is(.ga-bulk, .ge-plates) { grid-template-columns: minmax(0, 1fr); }
+:root[data-text-size] .ge-pl-bar > * { min-width: 0; max-width: 100%; }
+/* the small tags on a garment or a car (Arabic's "Edited saves only" is wider than a phone's row at 200%) */
+:root[data-text-size] .wd-tag { white-space: normal; max-width: 100%; }
+/* a weapon's tile keeps to its column (its type tag is cut short with an ellipsis, as at 100%), and Teleport's level
+   choices wrap their words (German's are long) */
+:root[data-text-size] .weapons > li { grid-template-columns: minmax(0, 1fr); }
+:root[data-text-size] .tp-level { max-width: 100%; }
+:root[data-text-size] .tp-level label { min-width: 0; max-width: 100%; }
+:root[data-text-size] .tp-level span { white-space: normal; }
+/* the section bar's All tasks and the save's name: the name goes under All tasks when both don't fit (pt-BR) */
+:root[data-text-size] .en-row { flex-wrap: wrap; row-gap: var(--sg-space-1); }
+/* Completion's "x of y" under a card's title and Money's "Why money might not show" heading wrap (Turkish) */
+:root[data-text-size] .cp3-of { white-space: normal; }
+:root[data-text-size] .mg3-limits h3 { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  /* from 150% a phone has room for a few words a line: the Edit step's task cards put their icon above the title
+     instead of beside it (the arrow is only a picture: the whole card is the button), and Play as's button keeps
+     its words, not the arrow, so "Choose a character" isn't cut into syllables */
+  :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .task { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ic" "t" "d" "s"; }
+  :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .task-go { display: none; }
+  :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .pa-card-go { padding-inline: var(--sg-space-3); border-radius: var(--sg-radius-lg); }
+  :root:is([data-text-size="150"], [data-text-size="175"], [data-text-size="200"]) .pa-card-go > .icon:last-child { display: none; }
+}
+
+/* ================================================================ the Display dialog (ui/appearance.js)
+   It borrows the Colours dialog's look (.cv-dlg, .cv-opt in ui/colour-vision.css). */
+.ap-pill .icon { width: 1rem; height: 1rem; }
+.ap-dlg .cv-opts + .cv-opts, .ap-dlg .cv-system + .cv-opts { margin-top: var(--sg-space-2); }
+/* a small preview of each theme: its page and its card */
+.ap-preview { display: inline-flex; width: 2.75rem; height: 1.5rem; padding: .2rem; gap: .2rem; border-radius: 6px; border: 1px solid var(--sg-line-2); }
+.ap-preview i { flex: 1; border-radius: 3px; }
+.ap-preview[data-theme-preview="dark"] { background: #100f27; }
+.ap-preview[data-theme-preview="dark"] i:first-child { background: #1a1734; } .ap-preview[data-theme-preview="dark"] i:last-child { background: linear-gradient(100deg, #fa2889, #ff943c); }
+.ap-preview[data-theme-preview="light"] { background: #f7f4f1; }
+.ap-preview[data-theme-preview="light"] i:first-child { background: #ffffff; box-shadow: inset 0 0 0 1px rgb(31 28 63 / .16); } .ap-preview[data-theme-preview="light"] i:last-child { background: linear-gradient(100deg, #fa2889, #ff943c); }
+.ap-preview[data-theme-preview="system"] { background: linear-gradient(135deg, #100f27 50%, #f7f4f1 50%); }
+.ap-preview[data-theme-preview="system"] i { display: none; }
+.ap-size-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--sg-space-2); }
+.ap-size { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .5rem; min-height: var(--sg-control-h); padding: .35rem .9rem; border-radius: var(--sg-radius-md);
+  border: 1px solid var(--sg-line-2); background: var(--sg-surface-2); cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ap-size:has(input:checked) { border-color: var(--sg-text-1); box-shadow: inset 0 0 0 1px var(--sg-text-1); }
+.ap-size:has(input:focus-visible) { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+.ap-size input:focus-visible { outline: none; }
+.ap-size-name { direction: ltr; unicode-bidi: isolate; }
+.ap-tag { flex-basis: 100%; text-align: center; font-size: var(--sg-text-label); font-weight: 600; color: var(--sg-text-2); }
+@media (max-width: 1100px) {
+  #ap-pill { width: 2rem; padding: 0; justify-content: center; }
+  #ap-pill::after { inset: -6px; }
+  #ap-pill .mast-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  #ap-pill { position: relative; z-index: 1; inset: auto; }
+  /* the Colours dialog's options go to two columns here (ui/colour-vision.css); the preview goes under the name, as
+     its swatches do, so the description keeps the full width */
+  .ap-opt .ap-preview { grid-column: 2; justify-self: start; }
+  :root[data-text-size] .ap-opt .cv-opt-desc { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  .ap-preview { forced-color-adjust: none; }
+  .ap-size:has(input:checked) { border: 2px solid Highlight; }
+}

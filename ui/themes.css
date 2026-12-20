@@ -1,0 +1,155 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
+/* Colour themes (ui/appearance.js): optional palettes for the Dark theme, picked under "Colour theme" in the Display
+   dialog. ui/appearance.js puts the choice on <html> as data-palette="midnight" | "ocean" | "sunset" | "lavender" |
+   "midnight-tropical" | "custom". Original sets no attribute, so nothing in this file changes the page unless a colour
+   theme is chosen: Save Garage's night colours stay the default, exactly as they were.
+
+   How it works: each palette remaps tokens.css's primitives (the night surfaces, the three sunset stops, the accent as
+   text, the text on accent fills, the focus ring). tokens.css's semantic roles (--sg-bg, --sg-surface-*, --sg-sunset,
+   --sg-text-accent, --sg-accent-solid, ...) are built from those primitives on <html>, so they follow. Never a filter
+   over the page. Words (--sg-shell, --sg-haze, --sg-smoke), character colours, money and the road signs keep their
+   values: every palette is checked to keep them at 4.5:1 (words) and 3:1 (shapes, focus) on all of its surfaces
+   (tests/test_themes.py).
+
+   Palettes apply to the Dark theme only. Light keeps its own colours, and High contrast (the Colours dialog) keeps its
+   own: the selectors leave both out. Every palette rule sits in :where(), so it weighs no more than tokens.css's :root.
+   A colour-vision set (ui/colour-vision.css, one attribute more) therefore still wins for the colours it sets (its
+   road signs, its focus ring). Game colours (paint, liveries, clothing swatches, the 3D models, the map art) come
+   from the game's own values, which no token reaches.
+
+   Custom: ui/appearance.js works out the full set from three chosen colours (background, cards, accent), keeps each
+   readable (darker surfaces, a lighter accent where needed), and sets the results on <html> as --sg-custom-* in CSSOM;
+   the custom rule below maps them onto the same primitives. */
+
+/* ================================================================ what every palette shares
+   The colours tokens.css writes as literal rgb() (glows, the unsaved bar, the art's fade into the page), rebuilt from
+   each palette's own channels (--sg-pal-*). */
+:root:where([data-palette]:not([data-theme="light"], [data-cv="high-contrast"])) {
+  --sg-sunset-hi: linear-gradient(var(--sg-sunset-angle), var(--sg-pal-hi-1) 0%, var(--sg-pal-hi-2) 52%, var(--sg-pal-hi-3) 100%);
+  --sg-bar-bg: rgb(var(--sg-pal-surface) / .97);
+  --sg-scrim-floor: linear-gradient(0deg, var(--sg-bg) 0%, var(--sg-bg) 12%, rgb(var(--sg-pal-bg) / .55) 26%, rgb(var(--sg-pal-bg) / 0) 40%);
+  --sg-glow-sunset: 0 0 0 1px rgb(var(--sg-pal-a2) / .9), 0 0 6px 0 rgb(var(--sg-pal-a1) / .55), 0 0 22px -2px rgb(var(--sg-pal-a3) / .45);
+  --sg-glow-filter-sunset: drop-shadow(0 0 1.5px rgb(var(--sg-pal-a2) / .9)) drop-shadow(0 0 6px rgb(var(--sg-pal-a1) / .5));
+  --sg-glow-horizon: 0 34px 60px -34px rgb(var(--sg-pal-a1) / .55), 0 26px 44px -36px rgb(var(--sg-pal-a3) / .6);
+}
+
+/* ================================================================ the palettes
+   Each one: six surfaces (night-950 sunken ... night-700 the darkest line), the accent's three stops and their one
+   step brighter (hover), the accent as text, the text on accent fills, the focus ring, and the same colours as rgb
+   channels. The second selector colours the palette's preview in the Display dialog with the same values. */
+:root:where([data-palette="midnight"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="midnight"] {
+  --sg-night-950: #050506; --sg-night-900: #0b0b0d; --sg-night-850: #141417;
+  --sg-night-800: #1d1d22; --sg-night-750: #27272e; --sg-night-700: #40404a;
+  --sg-vice-magenta: #c4cad6; --sg-coral: #dde1e8; --sg-tangerine: #f0f2f5;
+  --sg-pal-hi-1: #ccd1dc; --sg-pal-hi-2: #e2e5eb; --sg-pal-hi-3: #f2f4f6;
+  --sg-flamingo: #d9dde6; --sg-sunset-ink: #121318; --sg-focus: #8fb8ff;
+  --sg-pal-bg: 11 11 13; --sg-pal-surface: 20 20 23; --sg-pal-a1: 196 202 214; --sg-pal-a2: 221 225 232; --sg-pal-a3: 240 242 245;
+}
+
+:root:where([data-palette="ocean"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="ocean"] {
+  --sg-night-950: #050d19; --sg-night-900: #0a1628; --sg-night-850: #10213a;
+  --sg-night-800: #172b48; --sg-night-750: #1c3250; --sg-night-700: #35507a;
+  --sg-vice-magenta: #1fc8b6; --sg-coral: #45d9b9; --sg-tangerine: #8ef0c4;
+  --sg-pal-hi-1: #3ed0c0; --sg-pal-hi-2: #5fdec3; --sg-pal-hi-3: #9ef2cc;
+  --sg-flamingo: #7fe8d6; --sg-sunset-ink: #03211d; --sg-focus: #5ef2d0;
+  --sg-pal-bg: 10 22 40; --sg-pal-surface: 16 33 58; --sg-pal-a1: 31 200 182; --sg-pal-a2: 69 217 185; --sg-pal-a3: 142 240 196;
+}
+
+:root:where([data-palette="sunset"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="sunset"] {
+  --sg-night-950: #12071a; --sg-night-900: #1c0e26; --sg-night-850: #271431;
+  --sg-night-800: #321b3d; --sg-night-750: #3e2249; --sg-night-700: #5a3566;
+  --sg-vice-magenta: #ff6b6b; --sg-coral: #ff8a3d; --sg-tangerine: #ffb347;
+  --sg-pal-hi-1: #ff8080; --sg-pal-hi-2: #ff9a58; --sg-pal-hi-3: #ffbe61;
+  --sg-flamingo: #ffa38a; --sg-sunset-ink: #2a0d06; --sg-focus: #ff9a76;
+  --sg-pal-bg: 28 14 38; --sg-pal-surface: 39 20 49; --sg-pal-a1: 255 107 107; --sg-pal-a2: 255 138 61; --sg-pal-a3: 255 179 71;
+}
+
+:root:where([data-palette="lavender"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="lavender"] {
+  --sg-night-950: #0d0a1e; --sg-night-900: #16122d; --sg-night-850: #1f1a3c;
+  --sg-night-800: #29234b; --sg-night-750: #342c5a; --sg-night-700: #4d4378;
+  --sg-vice-magenta: #9d8cfa; --sg-coral: #b39dfb; --sg-tangerine: #cdbefe;
+  --sg-pal-hi-1: #ab9cfb; --sg-pal-hi-2: #beabfc; --sg-pal-hi-3: #d4c7fe;
+  --sg-flamingo: #c9b8ff; --sg-sunset-ink: #150e32; --sg-focus: #b9a6ff;
+  --sg-pal-bg: 22 18 45; --sg-pal-surface: 31 26 60; --sg-pal-a1: 157 140 250; --sg-pal-a2: 179 157 251; --sg-pal-a3: 205 190 254;
+}
+
+:root:where([data-palette="midnight-tropical"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="midnight-tropical"] {
+  --sg-night-950: #040505; --sg-night-900: #0a0c0c; --sg-night-850: #121515;
+  --sg-night-800: #1a1e1e; --sg-night-750: #242929; --sg-night-700: #3b4242;
+  --sg-vice-magenta: #b9c1c7; --sg-coral: #d6dce0; --sg-tangerine: #eef1f3;
+  --sg-pal-hi-1: #c3cacf; --sg-pal-hi-2: #dce1e4; --sg-pal-hi-3: #f0f3f5;
+  --sg-flamingo: #cfd7dc; --sg-sunset-ink: #0c0f10; --sg-focus: #9fd8c0;
+  --sg-pal-bg: 10 12 12; --sg-pal-surface: 18 21 21; --sg-pal-a1: 185 193 199; --sg-pal-a2: 214 220 224; --sg-pal-a3: 238 241 243;
+}
+
+/* Midnight Tropical: an original, abstract pattern of fronds and leaves in faint silver lines over the page (drawn for
+   Save Garage, not taken from any game). At 11% it stays a texture: the brightest line pixel is still 4.5:1 or more
+   under the faintest words (tests/test_themes.py). Cards, panels and the art keep their own backgrounds over it. */
+:root:where([data-palette="midnight-tropical"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="midnight-tropical"] {
+  --sg-pal-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cpath d='M18 300Q110 200 250 168M43 275Q53 285 71 280M43 275Q34 264 40 246M57 263Q68 276 91 270M57 263Q45 249 55 228M70 252Q83 267 109 262M70 252Q58 236 70 211M85 241Q97 259 127 254M85 241Q72 223 86 197M99 231Q112 250 143 247M99 231Q87 211 102 184M114 221Q127 242 159 240M114 221Q102 201 119 174M130 213Q141 234 173 233M130 213Q118 192 137 165M146 204Q156 225 187 226M146 204Q135 184 154 159M162 197Q171 217 200 218M162 197Q153 177 172 154M179 190Q186 209 213 211M179 190Q171 171 189 151M196 184Q202 200 225 203M196 184Q190 167 206 150M214 178Q218 191 236 194M214 178Q209 164 223 151M232 173Q234 182 247 185M232 173Q229 163 239 154M187 104Q262 108 285 36Q210 32 187 104ZM187 104L285 36M210 88L226 94M210 88L210 72M222 80L239 88M222 80L220 61M233 72L251 82M233 72L230 52M245 64L263 73M245 64L242 44M256 56L273 63M256 56L255 38M46 54Q53 103 94 130Q87 81 46 54ZM46 54L94 130M250 301Q277 273 274 235Q247 263 250 301ZM250 301L274 235' fill='none' stroke='%23c8d0d5' stroke-opacity='.11' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+:root:where([data-palette="midnight-tropical"]:not([data-theme="light"], [data-cv="high-contrast"])) {
+  background-image: var(--sg-pal-pattern);
+  background-size: 320px 320px;
+  background-attachment: fixed;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:where([data-palette="midnight-tropical"]:not([data-theme="light"], [data-cv="high-contrast"])) { background-image: none; }
+}
+
+/* ================================================================ glows styles.css writes in the sunset's own rgb()
+   The most visible ones, in the palette's accent instead: the primary button's halo, the step bar's lit line and its
+   sun, and the current top-bar pill. Smaller tints (selected chips and cards) keep styles.css's warm values. */
+:root:where([data-palette]:not([data-theme="light"], [data-cv="high-contrast"])) .btn.primary {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 8px 22px -10px rgb(var(--sg-pal-a1) / .8);
+}
+:root:where([data-palette]:not([data-theme="light"], [data-cv="high-contrast"])) .route::after {
+  background: linear-gradient(var(--h-dir, 90deg), rgb(var(--sg-pal-a1) / 0) 0, var(--sg-vice-magenta) 3rem, var(--sg-coral) 62%, var(--sg-tangerine) 100%);
+  box-shadow: 0 0 10px rgb(var(--sg-pal-a1) / .55);
+}
+:root:where([data-palette]:not([data-theme="light"], [data-cv="high-contrast"])) .sun {
+  box-shadow: 0 0 0 3px rgb(var(--sg-pal-a3) / .25), 0 0 16px 4px rgb(var(--sg-pal-a3) / .7), 0 0 40px 6px rgb(var(--sg-pal-a1) / .45);
+}
+:root:where([data-palette]:not([data-theme="light"], [data-cv="high-contrast"])) .mast-pill[aria-current="page"] {
+  box-shadow: 0 0 0 1px rgb(var(--sg-pal-a2) / .3), 0 0 14px -3px rgb(var(--sg-pal-a1) / .7);
+}
+
+/* ================================================================ Custom: the colours ui/appearance.js worked out */
+:root:where([data-palette="custom"]:not([data-theme="light"], [data-cv="high-contrast"])),
+.ap-preview[data-palette-preview="custom"] {
+  --sg-night-950: var(--sg-custom-950); --sg-night-900: var(--sg-custom-900); --sg-night-850: var(--sg-custom-850);
+  --sg-night-800: var(--sg-custom-800); --sg-night-750: var(--sg-custom-750); --sg-night-700: var(--sg-custom-700);
+  --sg-vice-magenta: var(--sg-custom-a1); --sg-coral: var(--sg-custom-a2); --sg-tangerine: var(--sg-custom-a3);
+  --sg-pal-hi-1: var(--sg-custom-hi-1); --sg-pal-hi-2: var(--sg-custom-hi-2); --sg-pal-hi-3: var(--sg-custom-hi-3);
+  --sg-flamingo: var(--sg-custom-accent-text); --sg-sunset-ink: var(--sg-custom-ink); --sg-focus: var(--sg-custom-accent-text);
+  --sg-pal-bg: var(--sg-custom-bg-rgb); --sg-pal-surface: var(--sg-custom-surface-rgb);
+  --sg-pal-a1: var(--sg-custom-a1-rgb); --sg-pal-a2: var(--sg-custom-a2-rgb); --sg-pal-a3: var(--sg-custom-a3-rgb);
+}
+
+/* ================================================================ the Display dialog's colour themes (ui/appearance.js)
+   Each preview: the palette's page, a card on it, and its accent. Original names tokens.css's night values itself, so
+   it shows them whichever palette the page is in. */
+.ap-preview[data-palette-preview] { background: var(--sg-night-900); }
+.ap-preview[data-palette-preview] i:first-child { background: var(--sg-night-850); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.ap-preview[data-palette-preview] i:last-child { background: linear-gradient(100deg, var(--sg-vice-magenta), var(--sg-tangerine)); }
+.ap-preview[data-palette-preview="original"] { --sg-night-900: #100f27; --sg-night-850: #1a1734; --sg-vice-magenta: #fa2889; --sg-tangerine: #ff943c; }
+.ap-preview[data-palette-preview="midnight-tropical"] { background: var(--sg-pal-pattern) center / 160px 160px, var(--sg-night-900); }
+.ap-custom { display: grid; gap: var(--sg-space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.ap-custom[hidden] { display: none; }
+.ap-custom > legend { padding: 0; margin-bottom: .4rem; font-weight: 600; }
+.ap-custom-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--sg-space-2); }
+.ap-colour { display: flex; align-items: center; gap: var(--sg-space-2); min-height: var(--sg-control-h); padding: .35rem .7rem; min-width: 0;
+  border-radius: var(--sg-radius-md); border: 1px solid var(--sg-line-2); background: var(--sg-surface-2); cursor: pointer; font-weight: 600; }
+.ap-colour input { flex: none; width: 2.25rem; height: 1.75rem; padding: 0; border: 1px solid var(--sg-line-control); border-radius: 6px; background: none; cursor: pointer; }
+.ap-colour:has(input:focus-visible) { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+.ap-colour input:focus-visible { outline: none; }
+.ap-dlg .ap-palettes { margin-top: var(--sg-space-2); }
+@media (forced-colors: active) {
+  .ap-colour:has(input:focus-visible) { outline-color: Highlight; }
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+     The page tools/carpics/render.mjs drives: one car at a time in the app's own Showroom (ui/viewer3d.js), put
+     together by the Garage's own garage3d.js assemble(), drawn on the light studio backdrop of the garment pictures. -->
+<html><head><meta charset="utf-8"><title>carpics</title>
+<script type="importmap">{"imports": {"three": "/ui/vendor/three/build/three.module.min.js", "three/addons/": "/ui/vendor/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:transparent}#h{width:1280px;height:720px;position:relative}</style></head>
+<body><div id="h"></div>
+<script type="module">
+import * as THREE from 'three';
+import {Showroom} from '/ui/viewer3d.js';
+import {readGarage, assemble} from '/ui/garage3d.js';
+
+// drawn at 1280 x 720 and halved twice (each half a 2 x 2 box filter, so no multisampling is needed): 640 x 360
+// (retina) and 320 x 180 (web)
+const W = 1280, H = 720;
+// the camera: in front of the car and to its left (vehicles face -z), a little above it: a 3/4 front view
+const VIEW = [-0.8, 0.3, -1];
+// the light studio backdrop of the garment pictures (styles.css .w3e --w3e-pic)
+const BD = ['#f3f4f7', '#d9dce3'];
+// a car whose configuration has no paint: a neutral silver grey
+const NEUTRAL = '#a9adb3';
+
+// three.js lets a shader program go when the last material using it is disposed of, and the Showroom disposes of a
+// car's materials when the next one loads: every car compiled its 20 to 40 programs again, 5 to 10 s a car in
+// swiftshader. Here materials are never disposed of (a few thousand small objects until the browser is restarted),
+// so the programs stay and the next car's materials find theirs.
+THREE.Material.prototype.dispose = function () {};
+
+// 'simple' makes the renderer without multisampling (swiftshader draws a frame about twice as fast); the rest is the
+// showroom's high-detail setup, without its shadow map (a blurred shadow costs swiftshader 10 to 20 s a frame): the
+// floor shadow is drawn once per car below (contact())
+const v = new Showroom(document.getElementById('h'), {quality: 'simple', backdrop: null, view: VIEW});
+v.quality = 'hd'; v.setQuality('hd');
+v.setSpin(false);
+v.renderer.setPixelRatio(1);
+v.resize();
+v.renderer.setClearColor(0x000000, 0);
+v.renderer.shadowMap.enabled = false; v.key.castShadow = false;
+// the Showroom draws the car three or four times while it loads it (framing, the floor, the turntable): each a whole
+// frame in swiftshader. Here only shot() draws.
+v.render = () => {};
+// soft studio light: a soft key from above the camera's side, the room's light doing most of the work
+v.key.intensity = 1.0; v.fill.intensity = 0.4; v.rim.intensity = 0.55;
+v.scene.environmentIntensity = 1.0;
+
+let G = null;
+window.init = async b => {
+  const base = new URL(b, location.href).href;
+  const j = await (await fetch(base + 'manifest.json')).json();
+  G = readGarage(j, base);
+  return Object.keys(G).length;
+};
+
+function backdrop(ctx, w, h) {
+  ctx.save();
+  ctx.setTransform(w * 0.75, 0, 0, h * 0.75, w * 0.5, h * 0.4);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, BD[0]); g.addColorStop(1, BD[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(-2, -2, 4, 4);
+  ctx.restore();
+}
+
+// the box of what is seen of the car (hidden nodes left out)
+function seen(root) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  root.traverse(o => {
+    if (!o.isMesh || !o.geometry) return;
+    for (let p = o; p; p = p.parent) if (!p.visible) return;
+    box.union(new THREE.Box3().setFromObject(o, true));
+  });
+  return box.isEmpty() ? box.setFromObject(root, true) : box;
+}
+
+// fit the car to the picture: the camera on VIEW from the car's box centre, moved in or out and aimed so the box's
+// eight corners fill 86% of the width or 78% of the height, whichever comes first, centred
+function fit(box) {
+  const cam = v.camera, dir = new THREE.Vector3(...VIEW).normalize();
+  cam.aspect = W / H; cam.fov = 26; cam.near = 0.05; cam.far = 2000; cam.updateProjectionMatrix();
+  const corners = [];
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  const target = box.getCenter(new THREE.Vector3());
+  let dist = box.getSize(new THREE.Vector3()).length() * 1.6;
+  for (let i = 0; i < 6; i++) {
+    cam.position.copy(target).addScaledVector(dir, dist);
+    cam.lookAt(target); cam.updateMatrixWorld(true);
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const c of corners) { const p = c.clone().project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    const s = Math.max((x1 - x0) / 2 / 0.86, (y1 - y0) / 2 / 0.78);
+    // aim at the middle of what is seen: shift the target by the screen offset, in the camera's own right and up
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    const half = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * dist;
+    target.addScaledVector(right, (x0 + x1) / 2 * half * cam.aspect).addScaledVector(up, (y0 + y1) / 2 * half);
+    dist *= s;
+  }
+  cam.position.copy(target).addScaledVector(dir, dist);
+  cam.lookAt(target);
+  v.controls.target.copy(target);
+  v.controls.minDistance = 0; v.controls.maxDistance = Infinity;
+  v.controls.update();
+  cam.updateMatrixWorld(true);
+}
+
+// the floor shadow, as a studio photo has it: the car seen from straight above in black, twice (what is within 45 cm
+// of the floor, blurred a little: the contact shadow under the wheels and sills; the whole car, blurred a lot and
+// fainter: the soft shade around it), on a see-through plane under the car. Two 512 px renders and a canvas blur.
+const SHX = 512, shTarget = new THREE.WebGLRenderTarget(SHX, SHX), shBlack = new THREE.MeshBasicMaterial({color: 0x000000, side: THREE.DoubleSide});
+const shCanvas = document.createElement('canvas'), shOut = document.createElement('canvas');
+shCanvas.width = shCanvas.height = shOut.width = shOut.height = SHX;
+let shPlane = null;
+function silhouette(box, span, near) {
+  const c = box.getCenter(new THREE.Vector3()), top = box.max.y + 1;
+  const cam = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, top - box.min.y - near, top - box.min.y + 0.05);
+  cam.position.set(c.x, top, c.z); cam.up.set(0, 0, -1); cam.lookAt(c.x, box.min.y, c.z); cam.updateMatrixWorld(true);
+  const was = v.scene.overrideMaterial, bg = v.scene.background, fl = v.floor.visible;
+  v.scene.overrideMaterial = shBlack; v.floor.visible = false;
+  v.renderer.setRenderTarget(shTarget); v.renderer.setClearColor(0x000000, 0); v.renderer.clear();
+  v.renderer.render(v.scene, cam);
+  const px = new Uint8Array(SHX * SHX * 4);
+  v.renderer.readRenderTargetPixels(shTarget, 0, 0, SHX, SHX, px);
+  v.renderer.setRenderTarget(null);
+  v.scene.overrideMaterial = was; v.scene.background = bg; v.floor.visible = fl;
+  // the render target's rows run bottom up: flip them into the canvas
+  const img = new ImageData(SHX, SHX);
+  for (let y = 0; y < SHX; y++) img.data.set(px.subarray((SHX - 1 - y) * SHX * 4, (SHX - y) * SHX * 4), y * SHX * 4);
+  shCanvas.getContext('2d').putImageData(img, 0, 0);
+  return shCanvas;
+}
+function contact(box) {
+  if (shPlane) { v.scene.remove(shPlane); shPlane.material.map?.dispose(); shPlane.material.dispose(); shPlane.geometry.dispose(); shPlane = null; }
+  const size = box.getSize(new THREE.Vector3()), span = Math.max(size.x, size.z) * 1.5, px = SHX / span;
+  const o = shOut.getContext('2d');
+  o.clearRect(0, 0, SHX, SHX);
+  // the soft shade: the whole car, blurred by about 40 cm, a little behind it and to its right (away from the
+  // camera, as a soft key above the camera's side would throw it), so it shows around the car
+  silhouette(box, span, size.y + 0.1);
+  const back = Math.min(0.5, 0.08 * Math.max(size.x, size.z));
+  o.filter = `blur(${Math.max(2, 0.4 * px)}px)`; o.globalAlpha = 0.5; o.drawImage(shCanvas, back * 0.6 * px, back * px);
+  // the contact shadow: up to 45 cm off the floor, blurred by about 8 cm
+  silhouette(box, span, 0.45);
+  o.filter = `blur(${Math.max(1, 0.08 * px)}px)`; o.globalAlpha = 0.75; o.drawImage(shCanvas, 0, 0);
+  o.filter = 'none'; o.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(shOut);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  shPlane = new THREE.Mesh(new THREE.PlaneGeometry(span, span), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false}));
+  const c = box.getCenter(new THREE.Vector3());
+  shPlane.rotation.x = -Math.PI / 2; shPlane.position.set(c.x, box.min.y + 0.003, c.z); shPlane.renderOrder = 1;
+  v.scene.add(shPlane);
+}
+
+const enc = (c, q) => c.toDataURL('image/webp', q);
+// one picture: model hash, configuration, {slot: part} mods. Answers {big, small, paint, files, missing, ms}, or throws
+window.shot = async ({h, n, mods = {}}) => {
+  const gv = G?.[h];
+  if (!gv) throw new Error('no model ' + h);
+  const a = assemble(gv, n, 'web', {mods});
+  if (!a) throw new Error('no configuration ' + h + '/' + n);
+  // magenta (#ff00ff, linear [1, 0, 1]) is the export's word for "no colour" (117 configurations, boats and trains)
+  const paint = a.paint && a.paint.toLowerCase() !== '#ff00ff' ? a.paint : NEUTRAL, t = [performance.now()];
+  await v.loadAssembly({...a, paint});
+  t.push(performance.now());
+  v.setSpin(false); v.setSirens(false);
+  // the studio: the showroom's floor (its dark disc and blob shadow) gives way to contact()'s shadow
+  v.floor.visible = false;
+  const box = seen(v.vehicle.root), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  fit(box);
+  contact(box);
+  t.push(performance.now());
+  // the key high above the camera's side of the car (the showroom puts it behind)
+  const L = Math.max(size.x, size.z);
+  v.key.position.set(c.x - L * 0.35, box.min.y + L * 2.2, c.z - L * 0.7);
+  v.key.target.position.copy(c); v.key.target.updateMatrixWorld();
+  v.renderer.render(v.scene, v.camera);
+  const big = document.createElement('canvas'); big.width = W; big.height = H;
+  const b = big.getContext('2d');
+  backdrop(b, W, H);
+  b.drawImage(v.renderer.domElement, 0, 0, W, H);
+  t.push(performance.now());
+  const out = [];
+  let src = big;
+  for (const w of [640, 320]) {
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = w * 9 / 16;
+    const x = cv.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.drawImage(src, 0, 0, cv.width, cv.height);
+    out.push(cv); src = cv;
+  }
+  const r = {big: enc(out[0], 0.86), small: enc(out[1], 0.84), paint, files: a.files.length, missing: a.missing};
+  t.push(performance.now());
+  r.ms = t.slice(1).map((x, i) => Math.round(x - t[i]));
+  return r;
+};
+document.title = 'READY';
+</script></body></html>

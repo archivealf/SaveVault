@@ -1,0 +1,149 @@
+# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+"""Builds engine/vehicleshare_data.py: the frozen tables of the vehicle share code SGV1 (engine/vehicleshare.py,
+docs/vehicle-share.md).
+
+    python3 -I tools/gen_vehicleshare_data.py [--check]
+
+--check  build and compare with engine/vehicleshare_data.py; exit 1 when they differ (nothing written)
+
+A code names a part word, a child row's item or its slot suffix by its index in these tables, which is what makes a
+code short (a known word costs 9 to 18 bits instead of 32). A code has to read the same in every later Save Garage, so
+the tables are FROZEN for SGV1: they were built once (6 Dec 2026, 1.52.0 data) and are never rebuilt or reordered.
+--check exists to show what a rebuild would change, not to rebuild: new parts in later data go in as raw 32-bit values
+(still exact, only longer), and a new table would be a new version of the code (SGV2), read next to SGV1.
+
+WHAT GOES IN (only Save Garage's own data modules, never a save)
+  WORDS: every part word of a build Save Garage has (garagestock.STOCK, garagedata.DONORS and the edition donors,
+    standoutdata.RECIPES, garagelooks.LOOKS, the police looks and variants) and every option, stock and shared shop part
+    of the mod editor's slots (garagemods.MODS, LOOSE), less the tracker words and the non-spawnable marker (a code never
+    holds them: TRACKERS in garage.py). Ordered by how many of those lists hold the word (most first), then by value,
+    so the words every car has get the shortest codes.
+  ITEMS: every child-row item of the same data: the mod shop's items (garagemods.ITEM), the wear, trunk and registration
+    items, the upgrade items, the rows of standout recipes, looks and police looks; less the tracker items. Same order.
+  SUFFIXES: the <suffix> of slotid_vmod_<model>_base_<suffix>, invrepair.VMOD_SUFFIXES as it was, in its order.
+"""
+import struct
+import sys
+import zlib
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'engine' / 'vehicleshare_data.py'
+sys.path.insert(0, str(ROOT / 'engine'))
+import garage  # noqa: E402
+import garagedata as gd  # noqa: E402
+import garagelooks as gl  # noqa: E402
+import garagemods as gm  # noqa: E402
+import garagepolice as gp  # noqa: E402
+import garagepolicevariants as gpv  # noqa: E402
+import garagestock as gs  # noqa: E402
+import invrepair  # noqa: E402
+import standoutdata as sd  # noqa: E402
+
+M32 = 0xffffffff
+NEVER_WORDS = set(garage.OMITTED_PARTS)
+NEVER_ITEMS = set(garage.TRACKER_ITEMS) | set(gpv.TRACKER_ITEMS)
+
+
+def tables():
+    words, items = Counter(), Counter()
+
+    def build(ws, rows=()):
+        for w in set(ws):
+            words[w & M32] += 1
+        for it in {r[0] for r in rows}:
+            items[it & M32] += 1
+
+    for d in gs.STOCK.values():
+        build(gm.words(d['parts_hex']))
+    for d in gd.DONORS.values():
+        build(garage.record_words(bytes.fromhex(d['hex'])) or ())
+    for e in gd.EDITION_CARS.values():
+        if e.get('donor'):
+            build(garage.record_words(bytes.fromhex(e['donor']['hex'])) or ())
+    for r in list(sd.RECIPES.values()) + list(gl.LOOKS.values()):
+        build(r['parts'], r['children'])
+    for mh in garage.MODELS:
+        if gp.police_parts(mh):
+            d = garage._police_build(mh)
+            if d:
+                build(d.get('parts') or gm.words(d.get('parts_hex', '')), gp.mod_rows(mh) or ())
+    for key in gpv.BY_KEY:
+        mh = gpv.BY_KEY[key]['model']
+        d = garage._police_build(mh, key)
+        if d:
+            build(d.get('parts') or gm.words(d.get('parts_hex', '')))
+    for sl in gm.MODS.values():
+        for opts, stock, _ in sl.values():
+            build(gm.words(opts) + gm.words(stock))
+    for x in gm.LOOSE.values():
+        build(gm.words(x))
+    build((), [(it, 0) for it in gm.ITEM.values()])
+    build((), [(it, 0) for _, it in garage.WEAR_ROWS])
+    build((), [(it, 0) for it in garage.TRUNK_ITEM.values()])
+    build((), [(garage.REGISTRATION_ITEM, 0)])
+    build((), [(u['item'], 0) for u in garage.UPGRADES.values()])
+    w = [x for x, _ in sorted(words.items(), key=lambda kv: (-kv[1], kv[0])) if x and x != M32 and x not in NEVER_WORDS]
+    i = [x for x, _ in sorted(items.items(), key=lambda kv: (-kv[1], kv[0])) if x and x != M32 and x not in NEVER_ITEMS]
+    return w, i, tuple(invrepair.VMOD_SUFFIXES)
+
+
+def blob(values):
+    h = ''.join('%08x' % v for v in values)
+    return '\n'.join("    '%s'" % h[k:k + 112] for k in range(0, len(h), 112))
+
+
+def crc(values):
+    return zlib.crc32(b''.join(struct.pack('<I', v) for v in values)) & M32
+
+
+def render():
+    w, i, s = tables()
+    sfx = '\n'.join('    %r,' % x for x in s)
+    return '''# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# Generated by tools/gen_vehicleshare_data.py from Save Garage's own build and mod data; FROZEN for SGV1, never edit.
+"""The frozen tables of the vehicle share code SGV1 (vehicleshare.py, docs/vehicle-share.md). Data only.
+
+A code names a known part word, child-row item or slot suffix by its index here. Codes must read the same in every later
+Save Garage, so these tables never change: a word or item that isn't here goes into a code as its raw 32-bit value.
+tests/test_vehicle_share.py checks the CRC-32 of each table against the value below.
+
+WORDS: %d part words, the most common first. ITEMS: %d child-row items, the same. SUFFIXES: %d slot suffixes
+(slotid_vmod_<model>_base_<suffix>)."""
+
+WORDS_HEX = (
+%s
+)
+ITEMS_HEX = (
+%s
+)
+SUFFIXES = (
+%s
+)
+WORDS_CRC = 0x%08x
+ITEMS_CRC = 0x%08x
+
+
+def _words(x):
+    return tuple(int(x[k:k + 8], 16) for k in range(0, len(x), 8))
+
+
+WORDS = _words(WORDS_HEX)
+ITEMS = _words(ITEMS_HEX)
+''' % (len(w), len(i), len(s), blob(w), blob(i), sfx, crc(w), crc(i))
+
+
+def main(argv):
+    text = render()
+    if '--check' in argv:
+        same = OUT.exists() and OUT.read_text(encoding='utf-8') == text
+        print('same' if same else 'differs')
+        return 0 if same else 1
+    OUT.write_text(text, encoding='utf-8')
+    print('wrote', OUT)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

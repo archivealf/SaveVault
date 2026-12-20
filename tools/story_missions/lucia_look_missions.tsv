@@ -1,0 +1,273 @@
+outfit_id	look_index	mission_title	mission_id	chapter	grade
+d67acc2d	0				unknown
+2320ea24	1	Prologue	int_prolo	1	confirmed
+11f2c7c8	2	Prologue	int_prolo	1	confirmed
+756c8eba	3				unknown
+584ad477	4	Another Life	sfh_taxi	5	confirmed
+72621fc5	5				unknown
+93b26265	6	Coming Home	int_priso	1	confirmed
+85ebc6d8	7	Coming Home	int_priso	1	confirmed
+3516a52f	8				unknown
+275889b3	9	Day Release	bil_fun	1	confirmed
+58eb6cd8	10	Day Release	bil_fun	1	confirmed
+fc03b30a	11	Day Release	bil_fun	1	confirmed
+ee5917b5	12	Day Release	bil_fun	1	confirmed
+3ab82f2e	13	Day Release	bil_fun	1	confirmed
+aabd9193	14	Day Release	bil_fun	1	confirmed
+bc7234fc	15	Day Release	bil_fun	1	confirmed
+9197df98	16	Day Release	bil_fun	1	confirmed
+9fc17beb	17	Recalibration	ho_par_keyco	1	confirmed
+7244e014	18	Tourist Trap	bil_pick	1	confirmed
+4852cd0f	19	Tourist Trap	bil_pick	1	confirmed
+569c69a2	20	Tourist Trap	bil_pick	1	confirmed
+23d30410	21	Flashback scenes	fbk_stry000		confirmed
+3229a0bd	22	Home Sweet Home	bil_house	1	confirmed
+71669a32	23				unknown
+802bbb58	24	Coming Home	int_priso	1	confirmed
+6a1ff821	25	Prologue	int_prolo	1	confirmed
+82b53ccf	26				unknown
+8f60d63e	27				unknown
+2a100b9e	28				unknown
+4af14d60	29				unknown
+5647640c	30				unknown
+72bb1dbb	31				unknown
+dc3af0b9	32				unknown
+cdf85434	33				unknown
+b90e2a60	34				unknown
+abd48fed	35				unknown
+b0a4a0d9	36	Dealer's Choice	clb_deal	3	confirmed
+22618445	37	The Cartel Heist	ban_final	3	confirmed
+339f26c8	38	The Cartel Heist	ban_final	3	confirmed
+7d724391	39	Thrillbillies	mtl_mud	2	confirmed
+c62d550a	40	Dealer's Choice	clb_deal	3	likely
+a3ce104c	41				unknown
+085c5967	42	Meet the Heders	rob_veh	3	confirmed
+1a8efdcc	43	Party Hard	mny_party	4	confirmed
+00444933	44	Party Hard	mny_party	4	confirmed
+efd126e9	45				unknown
+09845a4f	46	Coming Home	int_priso	1	confirmed
+5d750263	47	What's in the Bag?	mtl_wake	2	confirmed
+6d32a1de	48				unknown
+8863d80c	49	Breakfast Run	mtl_mont	2	confirmed
+5de80315	50	Operation Savage Glory	coa_raid	5	confirmed
+3cf23ff6	51				unknown
+72b62b7d	52				unknown
+7d7540fb	53	Heavy Lifting	air_tail	4	confirmed
+90626d85	54	VCIA Takedown	air_final	4	confirmed
+e9d12065	55	VCIA Takedown	air_final	4	confirmed
+dbeb849a	56	VCIA Takedown	air_final	4	confirmed
+d7447b4c	57	Making Gainz	air_train	4	confirmed
+c805dccf	58	Making Gainz	air_train	4	confirmed
+0eb8ea40	59	Making Gainz	air_train	4	confirmed
+01004ecf	60	Making Gainz	air_train	4	confirmed
+a48994db	61	Making Gainz	air_train	4	confirmed
+d24b705e	62	Headliners	clb_party	4	confirmed
+3c4a448e	63				unknown
+52bcf13f	64				unknown
+40edcda1	65	Recalibration	ho_par_keyco	1	confirmed
+92e27055	66				unknown
+23691298	67				unknown
+22650f5c	68				unknown
+4c8c63aa	69				unknown
+9444f326	70				unknown
+f6e73785	71	Child's Play	mny_kidnp	4	confirmed
+3574349e	72	The Missing Link	ban_carte	3	confirmed
+40a94b08	73				unknown
+6e9a26e9	74	PEACH!	csc_mlm_initi	side	confirmed
+e9379216	75	Making Gainz	air_train	4	confirmed
+db9af6dd	76	Making Gainz	air_train	4	confirmed
+57a8eef7	77	Making Gainz	air_train	4	confirmed
+40d1c149	78	Making Gainz	air_train	4	confirmed
+331325cc	79	Making Gainz	air_train	4	confirmed
+1c80f8a8	80	Making Gainz	air_train	4	confirmed
+78c7b148	81				unknown
+01f2c298	82	VCIA Takedown	air_final	4	confirmed
+17d8ee64	83				unknown
+bc9eb7f1	84	Party Hard	mny_party	4	confirmed
+c9395126	85				unknown
+53e06676	86	VCIA Takedown	air_final	4	confirmed
+639705e3	87	VCIA Takedown	air_final	4	confirmed
+78842fbd	88	VCIA Takedown	air_final	4	confirmed
+8641cb38	89				unknown
+85e164d8	90				unknown
+46936651	91	Making Gainz	air_train	4	confirmed
+d8dd8ae7	92	Making Gainz	air_train	4	confirmed
+331ebf68	93	Making Gainz	air_train	4	confirmed
+354ac3c0	94	Making Gainz	air_train	4	confirmed
+a0f69b02	95	Making Gainz	air_train	4	confirmed
+b3343f7d	96	Making Gainz	air_train	4	confirmed
+ea7d2e26	97	Making Gainz	air_train	4	confirmed
+0e237572	98				unknown
+d60c0ba8	99	Starting From Zero	bil_confr	5	confirmed
+e8443018	100				unknown
+b23343ef	101				unknown
+af62be52	102				unknown
+bcba5901	103	The End of the Road	bil_pent	5	confirmed
+8a87f49d	104				unknown
+644b2824	105	Ocean Beach	mny_hotel	4	confirmed
+bf7d5d8b	106				unknown
+87aa6dea	107				unknown
+5d82999b	108				unknown
+0660eb59	109				unknown
+36f7cb3a	110	Coming Home	int_priso	1	confirmed
+14cd86ea	111	Coming Home	int_priso	1	confirmed
+4f0ffb6e	112	Home Sweet Home	bil_house	1	confirmed
+f918cf81	113	Tourist Trap	bil_pick	1	confirmed
+23622413	114				unknown
+d5a7889f	115				unknown
+07e46d18	116	Home Sweet Home	bil_house	1	confirmed
+ca44f1d2	117	Building a Life	com_sfh_fltpk	1	confirmed
+bc8c5661	118				unknown
+c310e36e	119	Building a Life	com_sfh_fltpk	1	confirmed
+61881f52	120	Building a Life	com_sfh_fltpk	1	confirmed
+707dbd3d	121	Building a Life	com_sfh_fltpk	1	confirmed
+3eaad998	122	Building a Life	com_sfh_fltpk	1	confirmed
+133c82bc	123	Building a Life	com_sfh_fltpk	1	confirmed
+285ead00	124	Building a Life	com_sfh_fltpk	1	confirmed
+f7b9cbb7	125	Building a Life	com_sfh_fltpk	1	confirmed
+0cf2f629	126	Building a Life	com_sfh_fltpk	1	confirmed
+f9f1502a	127	Building a Life	com_sfh_fltpk	1	confirmed
+10af7da6	128	Building a Life	com_sfh_fltpk	1	confirmed
+e5972776	129	Building a Life	com_sfh_fltpk	1	confirmed
+72102089	130	Tourist Trap	bil_pick	1	confirmed
+1d860d77	131				unknown
+4cabebc2	132	Breakfast Run	mtl_mont	2	confirmed
+40efd44a	133		mtl_give	2	unknown
+6f8cb16f	134				unknown
+5978855b	135	Operation Savage Glory	coa_ship	5	confirmed
+87b361d0	136	Operation Savage Glory	coa_raid_rstr	5	confirmed
+7d894d7c	137	UFO Strangers and Freaks quest	css_ufoaes	side	confirmed
+176a102d	138				unknown
+3df50cae	139				unknown
+1584bbca	140				unknown
+07641f89	141	The Missing Link	ban_carte	3	confirmed
+0e0fabc0	142	The Cartel Heist	ban_final	3	confirmed
+2369d674	143	The Cartel Heist	ban_final	3	confirmed
+309c70d9	144	The Cartel Heist	ban_final	3	confirmed
+412e5273	145	The Cartel Heist	ban_final	3	confirmed
+512bf26e	146	The Cartel Heist	ban_final	3	confirmed
+7a93453c	147				unknown
+28631edd	148	Quit Your Job, Sell Your House	csc_stu_stadm	side	confirmed
+360dba32	149	Catching a Whale	csc_stu_plane	side	confirmed
+42a7d366	150				unknown
+5057eec6	151	Meet the Heders	rob_veh	3	confirmed
+5eb48b93	152				unknown
+ecd2d392	153	Cooties	clb_video	3	confirmed
+e118bc22	154				unknown
+33a86140	155				unknown
+15b42558	156				unknown
+07fa09e4	157				unknown
+cf7597bc	158				unknown
+40fb7ac6	159				unknown
+32adde2b	160				unknown
+1567a39f	161				unknown
+041100f2	162				unknown
+48650995	163	Power Play	air_truck	4	confirmed
+ba446d52	164				unknown
+9d1332f0	165				unknown
+8f649793	166				unknown
+2931cf0f	167	Bird in the Hand	coa_helis	5	confirmed
+3370e38d	168				unknown
+04ae0608	169				unknown
+1e1438d4	170				unknown
+f13a5f21	171				unknown
+fa57715b	172				unknown
+cc9895de	173				unknown
+61d73fe1	174				unknown
+4f9c9b6c	175				unknown
+7d0af5a4	176				unknown
+664cc828	177	Buck Me	int_bank	1	confirmed
+64864497	178				unknown
+154b2622	179				unknown
+2b9952be	180				unknown
+40037b92	181				unknown
+dd68365d	182				unknown
+c6530833	183				unknown
+f8dbed44	184	Meet the Heders	rob_veh	3	confirmed
+5773a4c2	185	Tourist Trap	bil_pick	1	confirmed
+94c49f67	186				unknown
+a28e3afa	187	The Cartel Heist	ban_final	3	likely
+8e6b92b1	188				unknown
+9cb2af3f	189				unknown
+eaefcbb8	190				unknown
+f72de434	191				unknown
+e313bc00	192				unknown
+316cd8b5	193	Doggie Bag	coa_dog	5	confirmed
+08584d1b	194	Home Sweet Home	bil_house	1	confirmed
+14521da8	195	Home Sweet Home	bil_house	1	confirmed
+23e99189	196	Home Sweet Home	bil_house	1	confirmed
+943f9d81	197	Home Sweet Home	bil_house	1	confirmed
+5d750263	198	Get the Chop			likely
+969da23d	199	Get the Chop			likely
+e8d3c6a8	200	Buck Me	int_bank	1	confirmed
+fb5cebba	201				unknown
+8421fd42	202				unknown
+51d318a5	203				unknown
+5f8d3419	204				unknown
+bda5f04d	205				unknown
+3d5a6fb4	206	Sunset	rob_death	5	confirmed
+b91a6a9e	207	Flashback scenes	fbk_stry000		confirmed
+487d0965	208	Mall Rats	csc_drt_mall	side	confirmed
+5e98359b	209	The End of the Road	bil_pent	5	confirmed
+2837c8cf	210				unknown
+3e78f551	211	The End of the Road	bil_pent	5	confirmed
+cec095e2	212				unknown
+dc7f315f	213				unknown
+612b3ab5	214	Making Gainz	air_train	4	confirmed
+185ea801	215				unknown
+8fe6970f	216	Bird in the Hand	coa_helis	5	confirmed
+fe59f3f4	217	Freddie's bunker	css_surcrd	side	confirmed
+f373de28	218				unknown
+e1c73acf	219				unknown
+5c8c3057	220	The End of the Road	bil_pent_rstr	5	confirmed
+525f1bfd	221	The End of the Road	bil_pent_rstr	5	confirmed
+c38b7e58	222	The End of the Road	bil_pent_rstr	5	confirmed
+b1dadaf7	223	The End of the Road	bil_pent_rstr	5	confirmed
+2776c62d	224	The End of the Road	bil_pent_rstr	5	confirmed
+73596a59	225	The End of the Road	bil_pent_rstr	5	confirmed
+ee8b60bf	226	The End of the Road	bil_pent_rstr	5	confirmed
+e04cc442	227	The End of the Road	bil_pent_rstr	5	confirmed
+0be51b72	228	The End of the Road	bil_pent_rstr	5	confirmed
+3e1fffe7	229	The End of the Road	bil_pent_rstr	5	confirmed
+ce94a092	230	The End of the Road	bil_pent_rstr	5	confirmed
+a066c437	231	The End of the Road	bil_pent_rstr	5	confirmed
+bb88fa7b	232				unknown
+8e421fee	233				unknown
+07c012e8	234	The End of the Road	bil_pent_rstr	5	confirmed
+a3b5c971	235	The End of the Road	bil_pent_rstr	5	confirmed
+215ac4b9	236	The End of the Road	bil_pent_rstr	5	confirmed
+32e167c6	237				unknown
+00af8363	238	The End of the Road	bil_pent_rstr	5	confirmed
+eea15f47	239	The End of the Road	bil_pent_rstr	5	confirmed
+4bff9a06	240				unknown
+59d8b5b8	241	VCIA Takedown	air_final	4	confirmed
+27a2d14d	242				unknown
+3512ec2d	243				unknown
+b6c76f94	244				unknown
+6b7773ab	245				unknown
+750c069c	246				unknown
+8ef43a6c	247	The End of the Road	bil_pent_rstr	5	confirmed
+22c0623e	248	Operation Savage Glory	coa_raid_rstr	5	confirmed
+f4fd86b9	249	Operation Savage Glory	coa_raid	5	confirmed
+473c2b35	250				unknown
+19944fe6	251				unknown
+ef757ba9	252	Flashback scenes	fbk_stry000		confirmed
+bfb79c2e	253				unknown
+01e12080	254	Flashback scenes	fbk_stry000		confirmed
+56e3e498	255	Tourist Trap	bil_pick	1	confirmed
+ec950ffc	256				unknown
+35c8a262	257				unknown
+9dbd724e	258	Get the Chop			likely
+2ffd16cb	259				unknown
+694f8973	260				unknown
+7b8d2dee	261				unknown
+c510c0f4	262				unknown
+740c9dd9	263				unknown
+d9d7e96e	264	The End of the Road	bil_pent_rstr	5	confirmed
+cf89d4d2	265	The End of the Road	bil_pent_rstr	5	confirmed
+11ec598a	266				unknown
+a79784ee	267				unknown
+eee19375	268				unknown
+24a8ff03	269	The End of the Road	bil_pent_rstr	5	confirmed
+4a65ca7c	270	The End of the Road	bil_pent_rstr	5	confirmed
+00e93784	271				unknown

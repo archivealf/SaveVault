@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- SYNTHETIC TEST FIXTURE for tests/test_appearance.py (driven by tests/appearance_browser.mjs). Not a real save,
+     not real game assets: the "game colour" swatches, picture and canvas below are made-up stand-ins with fixed colours,
+     used only to check that the light theme and the text sizes never change colours that come from the game. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100f27">
+<title>Display fixture (synthetic)</title>
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="../../ui/styles.css">
+<link rel="stylesheet" href="../../ui/colour-vision.css">
+<link rel="stylesheet" href="../../ui/appearance.css" data-ap-css>
+<script src="../../ui/colour-vision.js"></script>
+<script src="../../ui/appearance.js" data-ap-js></script>
+<style>
+  body { padding: 16px; }
+  .apx-banner { font: 600 13px/1.3 sans-serif; color: #fff; background: #444; padding: 4px 8px; margin-bottom: 12px; }
+  .apx-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .apx-game { width: 40px; height: 40px; border: 0; padding: 0; border-radius: 50%; }
+</style>
+</head>
+<body>
+<p class="apx-banner">Synthetic test fixture: not real game assets</p>
+<div class="apx-row gp-swatches" id="game">
+  <button class="apx-game" type="button" data-game="#b01e2e" style="background:#b01e2e" aria-label="Synthetic paint 1"></button>
+  <button class="apx-game" type="button" data-game="#1e7a3c" style="background:#1e7a3c" aria-label="Synthetic paint 2"></button>
+  <button class="apx-game" type="button" data-game="#f2c200" style="background:#f2c200" aria-label="Synthetic paint 3"></button>
+  <button class="apx-game" type="button" data-game="#f4f4f4" style="background:#f4f4f4" aria-label="Synthetic paint 4"></button>
+  <button class="apx-game" type="button" data-game="#101010" style="background:#101010" aria-label="Synthetic paint 5"></button>
+  <img id="game-img" width="40" height="40" alt="Synthetic picture" data-game="#2e7d32"
+       src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%232e7d32'/%3E%3C/svg%3E">
+  <canvas id="game-canvas" width="40" height="40" data-game="#c62828"></canvas>
+</div>
+<div class="apx-row">
+  <span class="pill" id="p-ok"><span class="dot ok"></span>Ok</span>
+  <span class="pill" id="p-wait"><span class="dot wait"></span>Waiting</span>
+  <span class="pill" id="p-bad"><span class="dot bad"></span>Problem</span>
+  <span class="risk tested" id="r-ok">Tested on PS5</span>
+  <span class="risk caution" id="r-wait">Not tested yet</span>
+  <span class="risk danger" id="r-bad">Can break your save</span>
+</div>
+<script>
+  var cv = document.getElementById('game-canvas').getContext('2d'); cv.fillStyle = '#c62828'; cv.fillRect(0, 0, 40, 40);
+</script>
+</body>
+</html>

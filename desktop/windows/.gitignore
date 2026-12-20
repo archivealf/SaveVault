@@ -1,0 +1,10 @@
+# build outputs, the NuGet package cache and the test scratch (Wine prefix, engine copies, screenshots in progress)
+build/
+scratch/
+.nuget/
+src/*/bin/
+src/*/obj/
+tools/__pycache__/
+tools/curl-tripwire/curl-tripwire
+tests/*/bin/
+tests/*/obj/

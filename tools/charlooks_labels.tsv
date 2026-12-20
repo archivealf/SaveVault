@@ -1,0 +1,29 @@
+# Character looks (tools/gen_charlooks.py --labels): the game text label that names a character whose ped set has no
+# display name. model, the American text table (SixNG `text` output, <table>.json) and the label hash (joaat of the
+# label). The generator reads the string from the game's text at run time; no name is typed here. Characters players
+# asked to play as on the Discord (dev_scratch/research/npcreskin/03-more-characters.md has the counts).
+# Offered only with a working save's kits and render-cache entries (charlooksworn). The rows commented out are
+# the other characters asked for: their looks generate from game data, but their cache entries can't yet be
+# made byte for byte from game data (03-more-characters.md section 5), so they wait for a working save or that.
+cs_tal_sr                   global      7dd06f16    # a working community save: engine/charlooksworn.py (tools/gen_charlooksworn.py)
+#cs_nicole                   global      5a41b0c9
+#cs_tal_kb                   clb_meet    ecd30283
+#cs_raul                     global      09f22e6b
+#cs_kordell_grant            global      fea3627d
+#cs_brian_heder              global      78da0df4
+#cs_boobie_ike               global      80286473
+#cs_kyle                     global      11932d93
+#cs_kyle_monster             global      780a710a
+#cs_raymond                  clb_tower   6f4e3aeb
+#cs_nastydimez_roxyrashad    global      aa3aeb49
+#cs_mattia                   global      11b184b3
+#cs_kenton_rees              global      9dbbd941
+#cs_big_mike                 clb_evi     e539a973
+#cs_wax                      clb_party   f3ba0b22
+#cs_mia_caminos              global      6f0a136a
+#cs_evelyn_andrews           global      13491c08
+#cs_pricilla_pace            global      2a285262
+#cs_levi                     global      31d9e4e0
+#cs_zach                     global      34016006
+#cs_lori_heder               int_air     0deddeb1
+#cs_hitman                   global      7d6205d9    # "Niko" (Niko Bellic, the game's cs_hitman; ped-variations in gamefiles/work/npcplay157/vars)

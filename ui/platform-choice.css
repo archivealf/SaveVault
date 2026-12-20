@@ -1,0 +1,22 @@
+/* Save Garage - the console choice on Connect (Windows only, ui/platform-choice.js). Uses the page's own tokens. */
+.sgpm-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sg-space-4, 1rem); margin-top: var(--sg-space-4, 1rem); }
+.sgpm-choice {
+  appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; text-align: start;
+  padding: var(--sg-space-5, 1.5rem); border-radius: var(--sg-radius-lg, 16px); cursor: pointer; color: var(--sg-text-1);
+  background: var(--sg-surface-1); border: 1px solid var(--sg-line-2); box-shadow: var(--sg-elev-1);
+  font: inherit; min-height: 11rem; transition: border-color 160ms ease, background 160ms ease;
+}
+.sgpm-choice > .icon { width: 2rem; height: 2rem; color: var(--sg-text-2); }
+.sgpm-name { font-family: var(--sg-font-display, inherit); font-size: 1.35rem; font-weight: 700; }
+.sgpm-note { color: var(--sg-text-2); font-size: var(--sg-text-small); }
+.sgpm-sub { font-weight: 600; }
+.sgpm-xnote { margin: 0; }
+@media (hover: hover) and (pointer: fine) { .sgpm-choice:hover { background: var(--sg-surface-2); border-color: rgb(255 255 255 / .24); } }
+.sgpm-choice:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+.sgpm-other { display: grid; gap: var(--sg-space-3, .75rem); margin-top: var(--sg-space-4, 1rem); }
+.sgpm-local { width: 100%; min-height: 0; }
+.sgpm-other > details.other-save { margin: 0; }
+.sgpm-return-row { display: flex; justify-content: flex-end; margin: 0 0 .5rem; }
+.sgpm-return { font-size: var(--sg-text-small); white-space: nowrap; }
+@media (max-width: 620px) { .sgpm-platforms { grid-template-columns: 1fr; } .sgpm-choice { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .sgpm-choice { transition: none; } }

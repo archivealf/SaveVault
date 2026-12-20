@@ -1,0 +1,41 @@
+/* Save Garage - the experimental Xbox cloud steps (ui/xbox-download.js, by LotteWS). Uses the page's own tokens. */
+.sgxb-page { width: 100%; }
+.sgxb-page .row { flex-wrap: wrap; gap: .8rem; margin-block: 1.3rem; }
+.sgxb-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2, .6rem); margin-bottom: var(--sg-space-4, 1rem); }
+.sgxb-tags { margin: .2rem 0 .6rem; }
+.sgxb-about ul { margin: .6rem 0 1rem; padding-inline-start: 1.2rem; display: grid; gap: .5rem; color: var(--sg-text-2); max-width: var(--sg-measure); }
+.sgxb-ack { display: flex; align-items: flex-start; gap: .6rem; font-weight: 600; cursor: pointer; }
+.sgxb-ack input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--sg-accent-solid); }
+.sgxb-download-content { display: flex; flex-direction: column; align-items: center; gap: .8rem; margin: var(--sg-space-5, 1.5rem) auto 0; max-width: min(100%, 760px); text-align: center; }
+.sgxb-timestamp { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--sg-text-2); font-size: var(--sg-text-small); }
+.sgxb-saves { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-block: 2rem; }
+.sgxb-saves .save { display: flex; flex-direction: column; align-items: start; text-align: start; gap: .5rem; cursor: default; }
+.sgxb-path { overflow-wrap: anywhere; font-size: .9em; }
+.sgxb-message { color: var(--sg-text-2); margin-block: 1.5rem; }
+.sgxb-status { display: flex; align-items: center; gap: .55rem; font-weight: 600; margin: 0; }
+.sgxb-status .icon { width: 1.2rem; height: 1.2rem; flex: none; }
+.sgxb-status--done { color: var(--sg-sign-green-text, #a1e9aa); }
+.sgxb-status--error { color: var(--sg-sign-red-text, #ff979c); }
+.sgxb-send { margin-top: var(--sg-space-4, 1rem); }
+.sgxb-editor-send { display: flex; justify-content: flex-end; margin-block: 2rem; }
+.sgxb-page select { max-width: 100%; margin: 1rem 0; }
+.sgxb-upload-warning { width: 100%; box-sizing: border-box; text-align: start; margin-top: var(--sg-space-3, .8rem); }
+.sgxb-fact { color: var(--sg-text-2); }
+.sgxb-replaced { color: var(--sg-sign-amber-text, #ffd08a); font-weight: 600; }
+.sgxb-place { margin-top: var(--sg-space-4, 1rem); }
+.sgxb-place label[for] { display: block; font-weight: 600; margin-top: 1rem; }
+.sgxb-replace p { margin: .3rem 0; }
+.sgxb-replace .sgxb-fact { display: block; color: inherit; font-weight: 600; }
+/* Restore an older save (1.58.0): the backups kept on this PC, newest first, each with its saves to tick */
+.sgxb-kept { margin-top: var(--sg-space-5, 1.5rem); }
+.sgxb-kept-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.sgxb-kept-item { border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); padding: .9rem 1rem; }
+.sgxb-kept-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; }
+.sgxb-kept-when { font-variant-numeric: tabular-nums; }
+.sgxb-kept-saves { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem; }
+.sgxb-kept-save { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
+.sgxb-kept-save input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--sg-accent-solid); }
+.sgxb-kept-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.sgxb-kept-text .t { font-weight: 600; overflow-wrap: anywhere; }
+.sgxb-kept-item .row { margin-block: .8rem .4rem; }
+.sgxb-kept-item details pre { white-space: pre-wrap; overflow-wrap: anywhere; }

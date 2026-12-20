@@ -1,0 +1,202 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+   The new Wardrobe's Wearing strip (lane E; ui/wardrobe/builder.js): one low chip per piece worn (picture, name, status,
+   way of wearing, take off), the selected piece's details (how it's worn, favourite, hide, pin, take off), the
+   comparison with the save, the pieces that need attention with their fixes, and the outfit's experimental switches. Every class starts with wdx-; sizes and colours come from tokens.css (--sg-*);
+   logical properties only, so Arabic mirrors by itself. A status is always a word and an icon, never a colour alone. */
+.wdx .wdx-wear { display: grid; gap: .35rem; min-inline-size: 0; }
+/* the head: title, count, the comparison and the problems (each opens its panel under the strip), the slot, Clear all */
+.wdx .wdx-wear-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-block-size: 36px; }
+.wdx .wdx-wear-h { margin: 0; font: var(--sg-display-weight) calc(var(--sg-display-scale) * 1.125rem)/1.1 var(--sg-font-display); font-stretch: var(--sg-display-stretch); letter-spacing: var(--sg-tracking-display); }
+.wdx .wdx-wear-n { color: var(--sg-text-3); font-size: var(--sg-text-small); font-variant-numeric: tabular-nums; }
+.wdx .wdx-wear-head .btn .icon { inline-size: 1rem; block-size: 1rem; }
+.wdx .wdx-wear-end { margin-inline-start: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+.wdx .wdx-wear-tog {
+  display: inline-flex; align-items: center; gap: .35rem; min-block-size: 32px; padding: .1rem .55rem .1rem .65rem; cursor: pointer;
+  border-radius: var(--sg-radius-pill); border: 1px solid var(--sg-line-1); background: transparent; color: var(--sg-text-2);
+  font: inherit; font-size: var(--sg-text-small);
+}
+.wdx .wdx-wear-tog:hover { color: var(--sg-text-1); border-color: var(--sg-line-control); }
+.wdx .wdx-wear-tog[aria-expanded="true"] { color: var(--sg-text-1); background: var(--sg-surface-2); }
+.wdx .wdx-wear-tog .wdx-tog-i { inline-size: .9rem; block-size: .9rem; transition: rotate var(--sg-dur-fast) var(--sg-ease-out); }
+.wdx .wdx-wear-tog[aria-expanded="true"] .wdx-tog-i { rotate: 180deg; }
+.wdx .wdx-slot { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--sg-text-small); color: var(--sg-text-2); }
+.wdx .wdx-slot select {
+  min-block-size: var(--sg-control-h-sm); max-inline-size: 16rem; padding-inline: .6rem; border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-line-2); background: var(--sg-surface-2); color: var(--sg-text-1); font: inherit;
+}
+.wdx .wdx-slot select:hover { border-color: var(--sg-input-border-hover); }
+/* 1.62.0 (wardroberedo): a calmer head. The outfit slot is picked in the Write sheet (it lists every slot and says which
+   are free), so the strip shows its own picker only in the phone's Wearing sheet; Clear all is a quiet word */
+.wdx-shell:not([data-wdx-full="true"]) .wdx-wear-end .wdx-slot { display: none; }
+.wdx .wdx-wear-end .btn.quiet { border-color: transparent; background: transparent; color: var(--sg-text-2); box-shadow: none; }
+.wdx .wdx-wear-end .btn.quiet:hover:not(:disabled) { color: var(--sg-text-1); background: var(--sg-surface-2); }
+
+/* the strip (1.60.0, wdxnext): one row of low chips that scrolls sideways (a swipe on a phone); about 56 px high */
+.wdx .wdx-chips {
+  list-style: none; margin: 0; padding: .15rem .1rem .3rem; display: flex; align-items: stretch; gap: .4rem; overflow-x: auto;
+  scroll-snap-type: x proximity; overscroll-behavior-inline: contain; scrollbar-width: thin; scroll-padding-inline: .5rem;
+}
+.wdx .wdx-chip {
+  position: relative; flex: 0 0 auto; inline-size: max-content; min-inline-size: 11rem; max-inline-size: 18rem; display: flex; align-items: center;
+  border-radius: var(--sg-radius-md); background: var(--sg-surface-2); border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 1px 2px rgb(3 2 14 / .45), 0 6px 14px -8px rgb(3 2 14 / .7);
+  scroll-snap-align: start; transition: border-color var(--sg-dur-fast) var(--sg-ease-out), background-color var(--sg-dur-fast) var(--sg-ease-out);
+}
+.wdx .wdx-chip:hover { background: var(--sg-surface-3); }
+/* a piece that needs a look is tinted in its sign's colour; its word and icon are on the second line (never colour alone) */
+.wdx .wdx-chip.wdx-is-experimental { border-color: color-mix(in srgb, var(--sg-sign-yellow) 28%, transparent); }
+.wdx .wdx-chip.wdx-is-refused { border-color: color-mix(in srgb, var(--sg-sign-red) 45%, transparent); background: color-mix(in oklab, var(--sg-sign-red) 9%, var(--sg-surface-2)); }
+.wdx .wdx-chip.wdx-is-sel { border-color: var(--sg-accent-solid); background: color-mix(in oklab, var(--sg-accent-solid) 12%, var(--sg-surface-2)); box-shadow: 0 0 0 1px var(--sg-accent-solid), 0 6px 16px -8px rgb(250 40 137 / .5); }
+.wdx .wdx-chip.wdx-is-hidden .wdx-chip-pic { opacity: .4; }
+.wdx .wdx-chip.wdx-is-hidden .wdx-chip-name { text-decoration: line-through; text-decoration-color: var(--sg-text-3); }
+.wdx .wdx-chip-main {
+  flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: .55rem; min-block-size: 52px; padding: .3rem .2rem .3rem .4rem;
+  text-align: start; cursor: pointer; background: none; border: 0; border-radius: var(--sg-radius-md); color: inherit; font: inherit;
+}
+.wdx .wdx-chip-main:focus-visible { outline-offset: -2px; }
+.wdx .wdx-chip-pic {
+  flex: none; inline-size: 42px; block-size: 42px; border-radius: var(--sg-radius-sm); object-fit: cover;
+  background: radial-gradient(110% 80% at 50% 18%, #8b889f 0%, #5f5c76 48%, #3a3853 100%) no-repeat; display: grid; place-items: center; color: rgb(255 255 255 / .7);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.wdx .wdx-chip-pic .icon { inline-size: 1.35rem; block-size: 1.35rem; }
+.wdx .wdx-chip-txt { display: grid; gap: .1rem; min-inline-size: 0; }
+/* the name on one line (the whole name is in its title and in the details) */
+.wdx .wdx-chip-name {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--sg-text-small); font-weight: 600; line-height: 1.25;
+}
+.wdx .wdx-chip-name.wdx-noname, .wdx .wdx-prob-n.wdx-noname { font-weight: 500; font-style: italic; color: var(--sg-text-2); }
+.wdx .wdx-chip-sub { display: flex; align-items: center; gap: .4rem; min-inline-size: 0; overflow: hidden; white-space: nowrap; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.wdx .wdx-chip-sub .wdx-badge-t { overflow: hidden; text-overflow: ellipsis; }
+.wdx .wdx-chip-way { overflow: hidden; text-overflow: ellipsis; }
+.wdx .wdx-chip-sub > * + .wdx-chip-way::before { content: "·"; margin-inline-end: .4rem; color: var(--sg-text-3); }
+.wdx .wdx-chip-flag { display: inline-grid; place-items: center; flex: none; color: var(--sg-text-2); }
+.wdx .wdx-chip-flag .icon { inline-size: .85rem; block-size: .85rem; }
+/* take it off: a pointer's quick cross (the keyboard has Delete on the chip, and the details' button) */
+.wdx .wdx-chip-x {
+  flex: none; align-self: flex-start; inline-size: 28px; block-size: 28px; margin: .2rem; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 0; background: transparent; color: var(--sg-text-3);
+  transition: color var(--sg-dur-fast) var(--sg-ease-out), background-color var(--sg-dur-fast) var(--sg-ease-out);
+}
+.wdx .wdx-chip-x .icon { inline-size: .9rem; block-size: .9rem; }
+.wdx .wdx-chip-x:hover { color: var(--sg-text-1); background: var(--sg-surface-3); }
+.wdx .wdx-badge { display: inline-flex; align-items: center; gap: .25rem; min-inline-size: 0; font-size: var(--sg-text-label); line-height: 1.2; color: var(--sg-text-2); }
+.wdx .wdx-badge .icon { flex: none; inline-size: .95rem; block-size: .95rem; }
+.wdx .wdx-badge.wdx-is-safe { color: var(--sg-sign-green-text); }
+.wdx .wdx-badge.wdx-is-added { color: var(--sg-lagoon); }
+.wdx .wdx-badge.wdx-is-experimental { color: var(--sg-sign-yellow-text); }
+.wdx .wdx-badge.wdx-is-refused { color: var(--sg-sign-red-text); }
+
+/* the selected piece's details under the strip: name, kind, how it's worn, its buttons, what needs doing */
+.wdx .wdx-insp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: .45rem .5rem .45rem .75rem; border-radius: var(--sg-radius-md);
+  background: var(--sg-surface-2); border: 1px solid var(--sg-line-1);
+}
+.wdx .wdx-insp-h { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; min-inline-size: 0; }
+.wdx .wdx-insp-h .wdx-badge { align-self: center; }
+.wdx .wdx-insp .wdx-prob-meta { margin: 0; font-size: var(--sg-text-label); }
+.wdx .wdx-insp-acts { display: flex; flex-wrap: wrap; gap: .3rem; }
+.wdx .wdx-insp-acts .btn .icon { inline-size: 1rem; block-size: 1rem; }
+.wdx .wdx-insp-b[aria-pressed="true"] { background: color-mix(in oklab, var(--sg-accent-solid) 16%, transparent); border-color: var(--sg-accent-solid); color: var(--sg-text-1); }
+.wdx .wdx-insp-x { margin-inline-start: auto; inline-size: 32px; block-size: 32px; }
+.wdx .wdx-insp .wdx-prob-t, .wdx .wdx-insp .wdx-note, .wdx .wdx-insp .wdx-prob-fix { margin: 0; flex-basis: 100%; }
+.wdx .wdx-insp.wdx-is-refused { border-color: color-mix(in oklab, var(--sg-sign-red) 45%, var(--sg-line-1)); }
+.wdx .wdx-insp.wdx-is-experimental { border-color: color-mix(in oklab, var(--sg-sign-yellow) 45%, var(--sg-line-1)); }
+
+/* wear styles: a small segmented toggle in the details, only where the game writes more than one way */
+.wdx .wdx-seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; }
+.wdx .wdx-seg-l { font-size: var(--sg-text-small); color: var(--sg-text-2); }
+.wdx .wdx-seg { display: flex; flex-wrap: wrap; gap: .25rem; }
+.wdx .wdx-seg-b {
+  min-block-size: 32px; padding: .15rem .7rem; border-radius: var(--sg-radius-pill); border: 1px solid var(--sg-line-control);
+  background: transparent; color: var(--sg-text-1); font: inherit; font-size: var(--sg-text-label); cursor: pointer;
+}
+.wdx .wdx-seg-b[aria-pressed="true"] { background: color-mix(in oklab, var(--sg-accent-solid) 16%, transparent); border-color: var(--sg-accent-solid); color: var(--sg-text-1); font-weight: 600; }
+.wdx .wdx-seg-raw { opacity: .7; font-size: var(--sg-text-label); }
+.wdx .wdx-ib {
+  inline-size: 34px; block-size: 34px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid transparent; background: var(--sg-surface-2); color: var(--sg-text-2);
+}
+.wdx .wdx-ib .icon { inline-size: 1.05rem; block-size: 1.05rem; }
+.wdx .wdx-ib:hover { color: var(--sg-text-1); border-color: var(--sg-line-control); }
+.wdx .wdx-chips-empty { padding: .9rem .5rem; color: var(--sg-text-2); }
+@media (pointer: coarse) {
+  .wdx .wdx-ib, .wdx .wdx-chip-x { inline-size: 44px; block-size: 44px; }
+  .wdx .wdx-chip-x { align-self: center; margin: 0; }
+  .wdx .wdx-seg-b, .wdx .wdx-wear-tog { min-block-size: 44px; }
+}
+
+/* the comparison with the save: a line in the head, its lists in a panel it opens */
+.wdx .wdx-diff { font-size: var(--sg-text-small); color: var(--sg-text-2); margin: 0; }
+.wdx .wdx-diff-l { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: .45rem .7rem; font-size: var(--sg-text-small); color: var(--sg-text-2);
+  border-radius: var(--sg-radius-md); background: var(--sg-surface-2); border: 1px solid var(--sg-line-1); }
+.wdx .wdx-diff-h { margin: 0; flex-basis: 100%; }
+.wdx .wdx-diff-l h5 { margin: 0 0 .2rem; font-size: inherit; color: var(--sg-text-1); }
+.wdx .wdx-diff-l ul { margin: 0; padding-inline-start: 1.1rem; }
+
+/* the pieces that need attention and the switches: a panel "Problems and options" opens (1.60.0: folded at first) */
+.wdx .wdx-more { display: grid; gap: .6rem; }
+.wdx .wdx-probs { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.wdx .wdx-prob {
+  padding: .6rem .75rem; border-radius: var(--sg-radius-md); background: var(--sg-surface-1); border: 1px solid var(--sg-line-1);
+}
+.wdx .wdx-prob.wdx-is-refused { border-color: color-mix(in srgb, var(--sg-sign-red) 45%, transparent); background: color-mix(in oklab, var(--sg-sign-red) 7%, var(--sg-surface-1)); }
+.wdx .wdx-prob.wdx-is-experimental { border-color: color-mix(in srgb, var(--sg-sign-yellow) 35%, transparent); background: color-mix(in oklab, var(--sg-sign-yellow) 5%, var(--sg-surface-1)); }
+.wdx .wdx-prob.wdx-is-sel { border-color: var(--sg-focus); }
+.wdx .wdx-prob-h { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
+.wdx .wdx-prob-t { margin: .3rem 0 0; font-size: var(--sg-text-small); }
+.wdx .wdx-prob-n { font-weight: 700; }
+.wdx .wdx-chip-code { font: 500 var(--sg-text-label)/1.2 var(--sg-font-mono); color: var(--sg-text-3); }
+.wdx .wdx-prob-meta { margin: .2rem 0 0; display: flex; flex-wrap: wrap; gap: .2rem .5rem; font-size: var(--sg-text-small); color: var(--sg-text-2); }
+.wdx .wdx-prob-meta > span + span::before { content: "·"; margin-inline-end: .5rem; color: var(--sg-text-3); }
+.wdx .wdx-prob-fix { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .5rem; }
+.wdx .wdx-prob-fix .btn .icon { inline-size: 1rem; block-size: 1rem; }
+.wdx .wdx-note { margin: .3rem 0 0; flex-basis: 100%; color: var(--sg-text-2); font-size: var(--sg-text-small); }
+
+/* the outfit's experimental switches, each with the pieces it lets through */
+.wdx .wdx-exp { padding: .7rem .85rem; border-radius: var(--sg-radius-md); border: 1px dashed var(--sg-sign-yellow); background: var(--sg-surface-1); display: grid; gap: .6rem; }
+.wdx .wdx-exp h4 { margin: 0; display: flex; align-items: center; gap: .4rem; font-size: var(--sg-text-small); color: var(--sg-sign-yellow-text); }
+.wdx .wdx-exp h4 .icon { inline-size: 1rem; block-size: 1rem; }
+/* a switch and its lines (.wdx-sw inside .wdx-exp only: Browse's colour dots use the same class name) */
+.wdx .wdx-exp .wdx-sw { display: grid; gap: .1rem; }
+.wdx .wdx-exp .wdx-sw .note, .wdx .wdx-exp .wdx-sw .wdx-note { margin-block-start: 0; padding-inline-start: 3.45rem; }
+.wdx .wdx-sw-for { margin: .15rem 0 0; padding-inline-start: 3.45rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.wdx .wdx-sw-wrong { margin: .25rem 0 0; padding-inline-start: 3.45rem; display: flex; gap: .35rem; align-items: flex-start; font-size: var(--sg-text-small); color: var(--sg-sign-yellow-text); }
+.wdx .wdx-sw-wrong .icon { flex: none; inline-size: 1rem; block-size: 1rem; margin-block-start: .1rem; }
+.wdx .wdx-tag { padding: .05rem .5rem; border-radius: var(--sg-radius-pill); background: var(--sg-surface-2); color: var(--sg-text-1); }
+.wdx .wdx-track {
+  position: relative; flex: none; inline-size: 2.75rem; block-size: 1.625rem; border-radius: var(--sg-radius-pill);
+  border: 2px solid var(--sg-line-control); background: var(--sg-surface-sunken);
+  transition: border-color var(--sg-dur-fast), background-color var(--sg-dur-fast);
+}
+.wdx .wdx-track::after {
+  content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 1.125rem; block-size: 1.125rem;
+  border-radius: 50%; background: var(--sg-smoke); transition: transform var(--sg-dur-base) var(--sg-ease-out);
+}
+.wdx .toggle input:checked + .wdx-track { border-color: transparent; background: var(--sg-sunset); }
+.wdx .toggle input:checked + .wdx-track::after { transform: translateX(1.125rem); background: var(--sg-shell); }
+[dir="rtl"] .wdx .toggle input:checked + .wdx-track::after { transform: translateX(-1.125rem); }
+.wdx .toggle input:focus-visible + .wdx-track { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+.wdx .toggle input:disabled + .wdx-track { opacity: .4; }
+.wdx .toggle:has(input:disabled) { cursor: not-allowed; color: var(--sg-text-3); }
+
+@media (max-width: 640px) {
+  .wdx .wdx-chip { max-inline-size: 13rem; }
+  .wdx .wdx-wear-end { margin-inline-start: 0; flex-basis: 100%; }
+  .wdx .wdx-slot { flex: 1; }
+  .wdx .wdx-slot select { flex: 1; max-inline-size: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wdx .wdx-track, .wdx .wdx-track::after, .wdx .wdx-chip, .wdx .wdx-chip-x, .wdx .wdx-wear-tog .wdx-tog-i { transition: none; }
+  .wdx .wdx-chips { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .wdx .wdx-chip.wdx-is-sel { outline: 2px solid Highlight; }
+}
+
+/* the heart (1.58.0): a favourite piece, as Browse's tiles and the Looks rail show it */
+.wdx .wdx-ib.wdx-fav[aria-pressed="true"] { background: transparent; color: var(--sg-flamingo, #ff8fb3); border-color: currentColor; }
+.wdx .wdx-fav[aria-pressed="true"] .icon { fill: currentColor; }
+.wdx .wdx-prob-h .wdx-fav { margin-inline-start: auto; }
+.wdx .wdx-prob-h .wdx-fav[aria-pressed="true"] { color: var(--sg-flamingo, #ff8fb3); }

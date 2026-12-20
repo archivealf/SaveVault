@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The README banner (banner.png): render at 1280x420 with deviceScaleFactor 2 in headless Chromium.
+     Art: GTA VI key art "Rooftop" (c) Rockstar Games, from rockstargames.com/VI (see NOTICE and ui/art/CREDITS.md). -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Onest SG"; src: url("../ui/fonts/onest-text.woff2") format("woff2"); font-weight: 400 700; }
+html, body { margin: 0; width: 1280px; height: 420px; overflow: hidden; background: #100f27; }
+.art { position: absolute; inset: 0; width: 1280px; height: 420px; object-fit: cover; object-position: 70% 30%; }
+.scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 15, 39, .94) 0%, rgba(16, 15, 39, .82) 34%, rgba(16, 15, 39, .25) 62%, rgba(16, 15, 39, 0) 80%); }
+.copy { position: absolute; left: 64px; top: 104px; }
+.copy img { display: block; width: 470px; height: auto; filter: drop-shadow(0 0 18px rgba(250, 40, 137, .35)); }
+.copy p { margin: 22px 0 0; font: 500 25px/1.35 "Onest SG", system-ui, sans-serif; color: #f8f0e8; max-width: 30ch; text-shadow: 0 2px 14px rgba(9, 8, 27, .8); }
+.horizon { position: absolute; left: 0; right: 0; bottom: 34px; height: 2px; background: linear-gradient(90deg, #fa2889, #fd5d62 45%, #ff943c); box-shadow: 0 0 14px rgba(250, 40, 137, .6); }
+.sun { position: absolute; left: 520px; bottom: 28px; width: 14px; height: 14px; border-radius: 50%; background: #ffcf7a; box-shadow: 0 0 0 3px rgba(255, 148, 60, .35), 0 0 22px 6px rgba(255, 148, 60, .7); }
+</style></head><body>
+<img class="art" src="banner-art.jpg" alt="">
+<div class="scrim"></div>
+<div class="copy"><img src="../ui/art/wordmark.svg" alt="Save Garage"><p>Edit your GTA VI story save on PS5.<br>No jailbreak.</p></div>
+<div class="horizon"></div><div class="sun"></div>
+</body></html>

@@ -1,0 +1,12 @@
+/* Save Vault fork palette; preserves the upstream contrast and theme controls. */
+:root:not([data-palette]):not([data-theme="light"],[data-cv="high-contrast"]){
+  --sg-night-950:#0b1115;--sg-night-900:#10181d;--sg-night-850:#19252b;
+  --sg-night-800:#24343a;--sg-night-750:#304249;--sg-night-700:#4b6367;
+  --sg-vice-magenta:#69d6b4;--sg-coral:#91e3c8;--sg-tangerine:#c6f5df;
+  --sg-flamingo:#a0ebd1;--sg-sunset-ink:#10342a;--sg-focus:#9ce9ce;
+  --sg-shell:#f1f6f4;--sg-haze:#c6d6d4;--sg-smoke:#a8bcba;
+}
+.mast-art{display:none}
+.brand{padding:.5rem .5rem .5rem 0}
+.brand img{height:34px}
+.vault-nav{color:var(--sg-text-1);border:1px solid var(--sg-lagoon);text-decoration:none;font-weight:700}

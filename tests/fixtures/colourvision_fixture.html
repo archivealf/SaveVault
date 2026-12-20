@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- SYNTHETIC TEST FIXTURE for tests/test_colourvision.py (driven by tests/colourvision_browser.mjs). Not a real save,
+     not real game assets: the "game colour" swatches, picture and canvas below are made-up stand-ins with fixed colours,
+     used only to check that the colour-vision sets never change colours that come from the game. The three road-sign
+     symbols are copied from ui/index.html's sprite. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour vision fixture (synthetic)</title>
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="../../ui/styles.css">
+<link rel="stylesheet" href="../../ui/colour-vision.css" data-cv-css>
+<script src="../../ui/colour-vision.js" data-cv-js></script>
+<style>
+  body { padding: 16px; }
+  .cvx-banner { font: 600 13px/1.3 sans-serif; color: #fff; background: #444; padding: 4px 8px; margin-bottom: 12px; }
+  .cvx-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .cvx-block { width: 40px; height: 40px; }
+  .cvx-game { width: 40px; height: 40px; border: 0; padding: 0; border-radius: 50%; }
+  .cvx-sign { width: 40px; height: 40px; }
+  .tpm-layer.cvx-map { position: relative; width: 120px; height: 60px; background: #2a7b9c; }
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:none">
+    <symbol id="i-sign-caution" viewBox="0 0 16 16"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.3" transform="rotate(45 8 8)" fill="#f6d732"/><rect x="4.75" y="4.75" width="6.5" height="6.5" rx=".7" transform="rotate(45 8 8)" fill="none" stroke="#1f1c3f" stroke-width="1.2"/></symbol>
+    <symbol id="i-sign-danger" viewBox="0 0 16 16"><path d="M5.4 1.2h5.2l3.7 3.7v5.2l-3.7 3.7H5.4l-3.7-3.7V4.9z" fill="#f3413c"/><path d="M6.1 3h3.8l2.6 2.6v3.8l-2.6 2.6H6.1L3.5 9.4V5.6z" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="1.2"/></symbol>
+    <symbol id="i-sign-tested" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="2.6" fill="#35c26d"/><rect x="3.3" y="3.3" width="9.4" height="9.4" rx="1.4" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="1.2"/></symbol>
+</svg>
+<p class="cvx-banner">Synthetic test fixture: not real game assets</p>
+<div class="cvx-row" id="pills">
+  <span class="pill" id="p-ok"><span class="dot ok"></span>Ok</span>
+  <span class="pill" id="p-wait"><span class="dot wait"></span>Waiting</span>
+  <span class="pill" id="p-bad"><span class="dot bad"></span>Problem</span>
+  <span class="pill" id="p-none"><span class="dot"></span>None</span>
+</div>
+<div class="cvx-row">
+  <div class="job" id="job-run"><div class="stage">Running</div><div class="bar fixed"><span style="width:60%"></span></div></div>
+  <div class="job ok" id="job-ok"><div class="stage">Done</div></div>
+  <div class="job err" id="job-err"><div class="stage">Failed</div></div>
+</div>
+<div class="cvx-row"><div class="char-name" id="char" style="--tube:#c797fd"><b>Lucia</b> <i class="dot" aria-hidden="true"></i></div></div>
+<ol class="stages" id="stages"><li class="done">One</li><li aria-current="step">Two</li><li>Three</li></ol>
+<div class="cvx-row">
+  <div class="callout" id="co-warn">Warning</div>
+  <div class="callout danger" id="co-danger">Danger</div>
+</div>
+<div class="cvx-row" id="selected">
+  <button class="btn" type="button" aria-pressed="true" id="sel-on">Selected</button>
+  <button class="btn" type="button" aria-pressed="false" id="sel-off">Not selected</button>
+</div>
+<div class="cvx-row" id="signs">
+  <svg class="cvx-sign" id="sg-tested"><use href="#i-sign-tested"/></svg>
+  <svg class="cvx-sign" id="sg-caution"><use href="#i-sign-caution"/></svg>
+  <svg class="cvx-sign" id="sg-danger"><use href="#i-sign-danger"/></svg>
+</div>
+<div class="cvx-row" id="tokens">
+  <div class="cvx-block" data-role="ok" style="background:var(--sg-ok)"></div>
+  <div class="cvx-block" data-role="wait" style="background:var(--sg-wait)"></div>
+  <div class="cvx-block" data-role="bad" style="background:var(--sg-bad)"></div>
+  <div class="cvx-block" data-role="focus" style="background:var(--sg-focus)"></div>
+  <div class="cvx-block" data-role="bg" style="background:var(--sg-bg)"></div>
+  <div class="cvx-block" data-role="surface-3" style="background:var(--sg-surface-3)"></div>
+</div>
+<div class="cvx-row gp-swatches" id="game">
+  <button class="cvx-game" type="button" data-game="#b01e2e" style="background:#b01e2e" aria-label="Synthetic paint 1"></button>
+  <button class="cvx-game" type="button" data-game="#1e7a3c" style="background:#1e7a3c" aria-label="Synthetic paint 2"></button>
+  <button class="cvx-game" type="button" data-game="#f2c200" style="background:#f2c200" aria-label="Synthetic paint 3"></button>
+  <img id="game-img" width="40" height="40" alt="Synthetic picture" data-game="#2e7d32"
+       src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%232e7d32'/%3E%3C/svg%3E">
+  <canvas id="game-canvas" width="40" height="40" data-game="#c62828"></canvas>
+</div>
+<div class="tpm-layer cvx-map" id="map"><span class="tpm-pin2 is-bad" style="left:60px;top:50px"></span></div>
+<script>
+  var cv = document.getElementById('game-canvas').getContext('2d'); cv.fillStyle = '#c62828'; cv.fillRect(0, 0, 40, 40);
+</script>
+</body>
+</html>
