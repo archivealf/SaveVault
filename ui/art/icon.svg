@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Save Vault"><defs><linearGradient id="dusk" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ffe18d"/><stop offset=".46" stop-color="#ff887a"/><stop offset="1" stop-color="#e953aa"/></linearGradient></defs>
-<rect x="1" y="1" width="62" height="62" rx="17" fill="#151329" stroke="#4f405f" stroke-width="2"/>
-<path fill="url(#dusk)" d="M9 27a23 23 0 0 1 46 0H9Zm0 3h46v3H9zm2 6h42v3H11z"/>
-<path fill="#151329" d="M7 21h50L34 56h-7z"/>
-<path fill="#fff5e9" d="M9 24h23l-3 5H17l3 4h9l5 8-5 8-6-9h5l-1-2H17zm24 0h6l-1 11 10-11h7L34 51l-3-5 5-7z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Save Vault">
+<defs>
+  <linearGradient id="sun" x1="0" y1="0" x2=".7" y2="1">
+    <stop stop-color="#ffdf92"/><stop offset="1" stop-color="#ff845e"/>
+  </linearGradient>
+  <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ff916c"/><stop offset="1" stop-color="#ff4985"/>
+  </linearGradient>
+</defs>
+<path fill="url(#sun)" d="M32 2 58 16 49 21 32 12 23 17 45 29 36 34 6 17Z"/>
+<path fill="url(#coral)" d="M6 22 36 39 49 32 49 26 58 21 58 43 32 59 6 44 6 34 32 49 47 40 36 45 6 28Z"/>
+<path fill="#ffb071" d="M32 49 49 39 49 26 58 21 58 43 32 59Z"/>
+</svg>

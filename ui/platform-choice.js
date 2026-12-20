@@ -19,12 +19,12 @@
         <p>Select a console to start a story save transfer. Xbox cloud transfer is experimental and requires Windows.</p></section>
       <div class="sgpm-platforms" role="group" aria-label="Choose your console">
         <button class="sgpm-choice" type="button" data-sgpm-choice="playstation">
-          <svg class="icon" aria-hidden="true"><use href="#i-console"/></svg>
+          <img class="console-mark" src="art/playstation.svg" alt="" width="52" height="52">
           <span class="sgpm-name">PS5</span>
           <span class="sgpm-note">Pair with your PS5 over your home network.</span>
         </button>
         <button class="sgpm-choice" type="button" data-sgpm-choice="xbox">
-          <svg class="icon" aria-hidden="true"><use href="#i-pc"/></svg>
+          <img class="console-mark" src="art/xbox.svg" alt="" width="52" height="52">
           <span class="sgpm-name">Xbox Series X|S</span>
           <span class="risk caution"><svg aria-hidden="true"><use href="#i-sign-caution"/></svg>Experimental, tested by players, Windows only</span>
           <span class="sgpm-note">Through the Xbox app on this PC and your Xbox cloud saves.</span>

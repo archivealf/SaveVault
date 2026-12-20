@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#17372e"/><g fill="#9ce9ce"><rect x="15" y="16" width="34" height="8" rx="3"/><rect x="15" y="28" width="26" height="8" rx="3"/><rect x="15" y="40" width="18" height="8" rx="3"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Save Vault">
+<defs>
+  <linearGradient id="sun" x1="0" y1="0" x2=".7" y2="1">
+    <stop stop-color="#ffdf92"/><stop offset="1" stop-color="#ff845e"/>
+  </linearGradient>
+  <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ff916c"/><stop offset="1" stop-color="#ff4985"/>
+  </linearGradient>
+</defs>
+<path fill="url(#sun)" d="M32 2 58 16 49 21 32 12 23 17 45 29 36 34 6 17Z"/>
+<path fill="url(#coral)" d="M6 22 36 39 49 32 49 26 58 21 58 43 32 59 6 44 6 34 32 49 47 40 36 45 6 28Z"/>
+<path fill="#ffb071" d="M32 49 49 39 49 26 58 21 58 43 32 59Z"/>
+</svg>

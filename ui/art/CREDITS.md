@@ -1,8 +1,12 @@
 # Image credits
 
+## Console marks
+
+The PlayStation and Xbox marks identify supported platforms. The vector shapes come from [Simple Icons, PlayStation 13.21.0](https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/playstation.svg) and [Simple Icons, Xbox 11.15.0](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/xbox.svg), rendered in white. These marks belong to Sony Interactive Entertainment and Microsoft respectively. Their use does not imply endorsement.
+
 ## Save Vault visual update
 
-The Save Vault sunset monogram and wordmark are original to this fork. The scene illustrations, character portraits and catalogue images come from the supplied Predatuh-Leoniduh-Edituh source archive. Its banner artwork is stored as skyline.webp. The six stylized landscape backgrounds in this version differ from the upstream images described below. The vehicle, plate, weapon and standout files are stored at their original relative paths inside catalog.zip. Game imagery remains subject to its respective rights holders and is separate from the code licence.
+The Save Vault folded shield monogram and wordmark are original to this fork. The scene illustrations, character portraits and catalogue images come from the supplied Predatuh-Leoniduh-Edituh source archive. Its banner artwork is stored as skyline.webp. The six stylized landscape backgrounds in this version differ from the upstream images described below. The vehicle, plate, weapon and standout files are stored at their original relative paths inside catalog.zip. Game imagery remains subject to its respective rights holders and is separate from the code licence.
 
 Save Garage is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive. The
 images in this folder show Grand Theft Auto VI. GTA VI and everything shown in them are (c) Rockstar Games /

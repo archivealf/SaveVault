@@ -64,7 +64,9 @@ function renderList() {
   for(const s of items){
     const row=cel("button",undefined,"slot");row.type="button";row.classList.toggle("selected",s.id===state.selected);
     row.setAttribute("aria-pressed",String(s.id===state.selected));
-    const icon=cel("span",s.platform==="PS5"?"PS":"XB","platform-icon "+(s.platform==="PS5"?"ps-icon":"xb-icon"));
+    const icon=cel("span",undefined,"platform-icon "+(s.platform==="PS5"?"ps-icon":"xb-icon"));
+    icon.setAttribute("role","img");
+    icon.setAttribute("aria-label",s.platform);
     const names=cel("span");names.append(cel("span",s.name,"slot-title"),cel("span",s.title+" · "+s.profile+" · "+s.build,"slot-meta"));
     const right=cel("span",undefined,"slot-right");right.append(cel("b",fmt(s.bytes)),cel("span","Rev "+s.revision));
     row.append(icon,names,right);row.onclick=()=>selectSlot(s.id).catch(e=>toast(e.message,true));area.append(row);
