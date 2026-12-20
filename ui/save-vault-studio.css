@@ -293,3 +293,129 @@ body > main {padding-top:clamp(1rem,2vw,2rem)}
 .sgpm-other .sgpm-local {min-height:0}
 .sgpm-platforms > .sgpm-choice::before {background-image:linear-gradient(0deg,#10101ff7 0%,#11101fba 30%,#0b091408 76%),var(--shot)}
 @media(prefers-reduced-motion:reduce){.sgpm-platforms > .sgpm-choice::before{transition:none}}
+
+/* Save Vault / Meridian workspace
+   Presentation only: the inherited editor interaction and service contracts remain intact.
+   Default colour tokens do not override accessibility or user-selected themes. */
+:root {
+  --sv-rail: 14.5rem;
+  --sv-pad: clamp(1rem, 2.5vw, 2.25rem);
+  --sg-radius-sm: 5px; --sg-radius-md: 8px; --sg-radius-lg: 10px;
+  --sg-radius-xl: 14px; --sg-radius-pill: 5px;
+}
+:root:not([data-palette]):not([data-theme="light"]):not([data-cv]) {
+  --sg-night-950:#080e13; --sg-night-900:#0c151d; --sg-night-850:#14212b;
+  --sg-night-800:#1d303d; --sg-night-750:#28404d; --sg-night-700:#405b68;
+  --sg-shell:#eff7f8; --sg-haze:#c0d2d9; --sg-smoke:#a4b9c4;
+  --sg-vice-magenta:#3ec7b0; --sg-coral:#62dfc1; --sg-tangerine:#62dfc1;
+  --sg-flamingo:#83e4ce; --sg-sunset:#62dfc1; --sg-sunset-hi:#a3f1df;
+  --sg-sunset-ink:#082920; --sg-focus:#a3f1df; --sg-horizon:#62dfc1;
+  --sg-glow-sunset:0 0 0 1px #62dfc1;
+}
+body {padding-inline-start:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;min-height:100vh}
+body:has(#studio-modules:not([hidden])) {grid-template-columns:var(--sv-rail) minmax(0,1fr)}
+body > .mast {
+  grid-column:1/-1;position:relative;inset:auto;width:auto;display:flex;flex-direction:row;
+  align-items:center;justify-content:space-between;gap:1.4rem;padding:.85rem var(--sv-pad);
+  border:0;border-bottom:1px solid var(--sg-line-2);overflow:visible;min-width:0;z-index:20
+}
+.mast .brand {flex:none;padding:0;margin:0;gap:.65rem;min-width:0}
+.mast .brand .sv-logo {width:2.65rem;height:2.65rem}
+.sv-brand-text strong {font-size:1.24rem;font-weight:700;letter-spacing:-.035em}
+.sv-brand-text small {font-size:.72rem}
+.mast .sv-rail-scroll {display:flex;gap:1.2rem;align-items:center;padding:0;overflow:visible;min-width:0;flex:1;justify-content:flex-end}
+.mast .sv-rail-scroll > .sv-nav-label {display:none}
+.mast .sv-rail-foot {display:none}
+#route {min-width:0;max-width:100%;flex:0 1 auto}
+#route ol.steps {display:flex;gap:.3rem;align-items:center;overflow-x:auto;max-width:100%;padding:.15rem .1rem;scrollbar-width:thin}
+#route .steps li {flex:none}
+#route .step {width:auto;min-height:2.35rem;padding:.45rem .6rem;gap:.35rem;white-space:nowrap}
+#route .step.current {border:1px solid var(--sg-coral);border-radius:6px;background:var(--sg-surface-2);padding:.45rem .6rem}
+#route .step .n {border-radius:50%;width:1.25rem;height:1.25rem}
+.mast .vault-nav {width:auto;flex:none;white-space:nowrap;padding:.55rem .85rem;min-height:2.5rem;border:1px solid var(--sg-line-2);background:var(--sg-surface-2)}
+.mast .sv-link-end {margin-inline-start:.15rem}
+body > .sv-toolbar {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.6rem var(--sv-pad);background:var(--sg-bg)}
+.sv-toolbar > .status {order:1;flex:1 1 auto;justify-content:flex-start}
+.sv-toolbar > .mast-side {order:2;flex:0 1 auto;justify-content:flex-end}
+.sv-toolbar > .sv-context {flex:none}
+.sv-toolbar :is(.mast-pill,.lang,.pill) {border-radius:5px}
+#studio-modules {grid-column:1;grid-row:3/5;align-self:start;position:sticky;top:0;max-height:100dvh;overflow:auto;
+  padding:1.5rem .8rem;min-width:0;border-inline-end:1px solid var(--sg-line-2);scrollbar-width:thin;background:var(--sg-bg)}
+#studio-modules .sv-nav-label {margin:0 .55rem .65rem}
+#studio-modules .sv-module, #studio-modules .sv-overview {min-height:2.5rem;gap:.65rem;border-radius:6px}
+#studio-modules .sv-module[aria-selected="true"],#studio-modules .sv-overview[aria-current="page"] {border:1px solid var(--sg-coral);padding-inline-start:.55rem;background:var(--sg-surface-2)}
+body > main,body > .foot {width:min(calc(100% - 2 * var(--sv-pad)),90rem);grid-column:-2/-1}
+body > main {grid-row:3;padding-block:clamp(1.1rem,2.5vw,2.5rem)}
+body > .foot {grid-row:4;border-top:1px solid var(--sg-line-2)}
+body:not(:has(#studio-modules:not([hidden]))) > main {width:min(calc(100% - 2 * var(--sv-pad)),76rem)}
+.pending {inset-inline-start:0}
+body:has(#studio-modules:not([hidden])) .pending {inset-inline-start:var(--sv-rail)}
+.sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready) {
+  min-height:clamp(12rem,17vw,16rem);border-radius:12px;padding:clamp(1.5rem,3vw,2.5rem);
+  background:linear-gradient(90deg,#0b1924 5%,#102331f5 30%,#102331b8 50%,#10233110 78%),url('art/skyline.webp') right 36% / auto 135% no-repeat,#0b1924
+}
+.sgpm > .title-card .chip {background:#163c3e;color:#c3f3e7;border-color:#68b9ab}
+.sgpm > .title-card h1 {letter-spacing:-.04em;max-width:60%}
+.sgpm-platforms {gap:1rem}
+.sgpm-platforms > .sgpm-choice {min-height:14rem;border-radius:10px;padding:1.2rem;justify-content:flex-end}
+.sgpm-platforms > .sgpm-choice .console-mark {border-radius:7px;inset-block-start:1rem;inset-inline-start:1rem}
+.sgpm-platforms > .sgpm-choice::after {border-radius:7px}
+.sgpm-platforms > .sgpm-choice::before {background-image:linear-gradient(0deg,#091820fb 0%,#0b1c25c7 38%,#06121a20 90%),var(--shot)}
+.sgpm-other .sgpm-local {border-radius:9px}
+.hub-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.85rem}
+.hub-grid .task {padding:1rem;border-radius:9px;min-height:8.1rem}
+.task-ic {background:var(--sg-surface-2);color:var(--sg-text-accent)}
+.task-t {font-size:1.05rem}
+.title-card,.section-head {letter-spacing:0}
+.edit-nav {background:var(--sg-surface-1);border:1px solid var(--sg-line-2);padding:.7rem 1rem;border-radius:8px}
+:where(.panel,.group,.bank,.save,.wd-card,.ga-card) {border-radius:10px}
+.sv-toolbar .status .pill {border:1px solid var(--sg-line-2)}
+/* A required legal notice stays visible on every main view. */
+.foot .legal {line-height:1.65}
+@media(max-width:1080px) {
+  body > .mast {gap:.75rem;flex-wrap:wrap}
+  .mast .sv-rail-scroll {flex:1 1 100%;justify-content:space-between;gap:.5rem}
+  #route {flex:1;overflow:hidden}
+  body:has(#studio-modules:not([hidden])) {grid-template-columns:12.5rem minmax(0,1fr);--sv-rail:12.5rem}
+  body > .sv-toolbar {flex-wrap:wrap}
+}
+@media(max-width:760px) {
+  body,body:has(#studio-modules:not([hidden])) {display:block;--sv-rail:0px}
+  body > .mast {padding:.75rem var(--sv-pad)}
+  .mast .sv-rail-scroll {display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .mast .vault-nav {justify-self:start}
+  #route .step.current {border:1px solid var(--sg-coral);padding:.45rem .6rem}
+  body > .sv-toolbar {display:flex;gap:.5rem}
+  .sv-toolbar > .mast-side {justify-content:flex-start}
+  #studio-modules {position:relative;top:auto;display:flex;align-items:center;gap:.35rem;padding:.65rem var(--sv-pad);max-height:none;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--sg-line-2)}
+  #studio-modules .sv-nav-label {display:none}
+  #studio-modules .sv-overview {min-width:max-content;flex:none}
+  #studio-modules .sv-modules {display:flex;overflow:visible;flex:none}
+  #studio-modules .sv-module {white-space:nowrap}
+  #studio-modules .sv-module[aria-selected="true"] {border:1px solid var(--sg-coral)}
+  .sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready) {min-height:19rem;align-content:end;background:linear-gradient(0deg,#0b1924 0%,#0b1924eb 35%,transparent 83%),url('art/skyline.webp') 83% top / auto 77% no-repeat,#0b1924}
+  .sgpm > .title-card h1 {max-width:100%}
+  .sgpm-platforms > .sgpm-choice {min-height:13rem}
+  body:has(#studio-modules:not([hidden])) .pending {inset-inline-start:0}
+}
+/* The connection landing page uses an editorial split rather than the workflow's
+   shared title layout: a photo panel beside the two independently labelled choices. */
+@media(min-width: 1001px) {
+  .sgpm {display:grid;grid-template-columns:minmax(0, .93fr) minmax(0, 1.07fr);gap:16px;align-items:stretch}
+  .sgpm > .title-card {margin:0;min-height:29rem;align-content:end;padding:2rem;gap:.75rem;
+    background:linear-gradient(0deg,#0b1924 0%,#0b1924f5 18%,#0b1924b4 40%,#0b192412 70%),url('art/skyline.webp') 80% top / auto 100% no-repeat,#0b1924}
+  .sgpm > .title-card :is(h1,p) {max-width:100%}
+  .sgpm > .title-card h1 {font-size:clamp(2.4rem,3.3vw,3.3rem);text-wrap:balance}
+  .sgpm-platforms {grid-template-columns:minmax(0,1fr);margin:0;gap:16px}
+  .sgpm-platforms > .sgpm-choice {min-height:14rem;padding:1.25rem 1.4rem}
+  .sgpm-platforms > .sgpm-choice::before {background-image:linear-gradient(90deg,#0a1924ed 0%,#0a1924a8 40%,#0a192417 100%),var(--shot)}
+  .sgpm-platforms > .sgpm-choice .sgpm-note {max-width:48ch}
+  .sgpm-other {grid-column:1/-1;margin-top:0}
+}
+@media(max-width:760px) {
+  #studio-modules .sv-overview {width:auto;flex:0 0 auto}
+  .sv-toolbar > .mast-side {width:100%;flex-wrap:wrap;gap:.4rem}
+  .sv-toolbar .mast-side > :is(.mast-pill,.lang,.sv-project) {flex:0 0 auto;max-width:100%;position:relative}
+  .sv-toolbar .mast-side #find-pill {width:auto;max-width:none}
+  .sv-toolbar .mast-side #find-pill .mast-pill-label {display:inline}
+}

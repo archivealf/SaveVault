@@ -6,6 +6,10 @@ Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
 GPL-3.0 with the additional terms in NOTICE. Upstream code and third-party notices are retained. See LICENSE, NOTICE, CREDITS.md and UPSTREAM-README.md. Support the original project at https://savegarage.dev/support if desired.
 
+## Meridian workspace redesign
+
+The story editor and archive now share a distinct compact top-level workflow header, an editor-only navigation panel, dark navy and teal defaults, and a responsive archive command bar. Existing specialized editor renderers, accessibility settings, account authorisation and console transport logic are retained. The required copyright attribution stays in the README, application footer and Credits view.
+
 ## 2.1 workspace redesign
 
 - Fixed navigation rail with console transfer steps, snapshot library and every editor module.

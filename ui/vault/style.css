@@ -76,3 +76,48 @@ header #importBtn{margin-inline-start:auto}
 }
 
 @media(min-width:661px) and (max-width:1020px){.archive-cover{background-size:auto,auto 135%;background-position:center,right 61%}}
+
+/* Meridian archive — matches the workspace without touching archive operations. */
+:root{--base:#0c151d;--side:#14212b;--panel:#14212b;--border:#344e5d;--muted:#afc3ce;--fg:#eef7fa;--mint:#62dfc1;--radius:10px}
+.shell{display:block;min-height:100vh}
+.sidebar{position:relative;top:auto;height:auto;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px clamp(18px,3vw,40px);border-right:0;border-bottom:1px solid var(--border)}
+.sidebar .brand{padding:0;margin:0;gap:9px}
+.sidebar .brand .sv-logo{width:42px;height:42px}
+.sidebar .brand b{letter-spacing:-.4px;font-size:18px}
+.sidebar .side-label{display:none}
+.sidebar nav{display:flex;align-items:center;gap:5px;flex:1;flex-wrap:wrap}
+.sidebar .nav{width:auto;min-height:38px;margin:0;padding:6px 10px;font-weight:600;border-radius:6px}
+.sidebar .nav-count{margin-inline-start:5px}
+.sidebar .side-guide{margin:0;display:flex;align-items:center}
+.sidebar .side-foot{border:0;padding:0;margin:0;gap:7px}
+.sidebar .side-foot small{font-size:11px}
+.sidebar .editor-return{margin:0}
+main{max-width:1540px;padding:26px clamp(18px,3vw,40px) 42px}
+main>header{display:grid;gap:14px;margin-bottom:18px}
+.archive-cover{min-height:155px;border-radius:12px;background:linear-gradient(90deg,#102431 5%,#102431f5 28%,#102431ba 49%,#10243100 78%),url(/art/standouts/cff986eb-6b2e1a88.webp) right 60% / auto 140% no-repeat,#102431;padding:25px 32px}
+.archive-cover h1{font-size:clamp(31px,3vw,46px);letter-spacing:-.04em}
+.archive-cover .eyebrow{color:#8ee7d3}
+.archive-cover .subtitle{color:#d7ebf0}
+header .actions{border-bottom:1px solid var(--border);padding-bottom:14px}
+.primary{background:var(--mint);color:#09291f;border-color:transparent}
+.primary:hover:not(:disabled){background:#a3f1df}
+.secondary,.panel-head{background:#1d303d}
+.secondary:hover,.nav:hover{background:#28404d}
+.nav.active,.slot.selected,.slot[aria-pressed=true]{background:#1d3a40;border-color:#62dfc1;color:#e9fbf6}
+.stats{display:grid;gap:12px;background:none;border:0;overflow:visible;border-radius:0}
+.stat{border:1px solid var(--border);border-radius:9px;background:var(--panel)}
+.stat strong{font-size:28px}
+.stat .offline-value{color:var(--mint)}
+.workgrid{grid-template-columns:minmax(0,1fr) minmax(270px, .42fr);gap:14px}
+.panel{border-radius:10px}
+.slot{border-radius:7px}
+.slot-list{gap:6px}
+.primary,.secondary,input,select,.nav{border-radius:6px}
+.shield{background:#234348;color:var(--mint)}
+.vault-legal{padding-block:20px;color:var(--muted);font-size:12px}
+.vault-legal a{color:#a3f1df}
+@media(max-width:900px){.sidebar{gap:8px;padding:12px 16px}.sidebar nav{flex:1 1 100%;order:3}.sidebar .side-foot{margin-inline-start:auto}.workgrid{grid-template-columns:1fr}.sidebar .side-guide{margin-inline-start:auto}}
+@media(max-width:560px){.archive-cover{padding:18px;min-height:205px;align-content:end;background:linear-gradient(0deg,#102431 0%,#102431d9 40%,transparent 90%),url(/art/standouts/cff986eb-6b2e1a88.webp) 50% 35% / cover}.archive-cover .subtitle{max-width:100%}.sidebar .side-foot{display:none}.stats{grid-template-columns:1fr;gap:6px}.stat{padding:12px}.sidebar .nav{font-size:12px;gap:6px}.sidebar .nav-count{margin-inline-start:0}header .actions>*{flex:1 1 130px}}
+@media(min-width:561px) {
+  .archive-cover{background:linear-gradient(90deg,#102431 0%,#102431 34%,#102431db 48%,#10243146 67%,#10243100 90%),url(/art/standouts/cff986eb-6b2e1a88.webp) right 60% / 66% auto no-repeat,#102431}
+}

@@ -169,11 +169,9 @@
       <span class="sv-brand-text"><strong>Save Vault</strong><small>Story save editor</small></span>
     </a>
     <div class="sv-rail-scroll">
-      <div class="sv-nav-label">Console workflow</div>
+      <div class="sv-nav-label">Transfer workflow</div>
       <nav class="route" id="route" aria-label="Steps"><ol class="steps"></ol><span class="sun" aria-hidden="true"></span></nav>
-      <div class="sv-nav-label">Library</div>
       <a class="sv-nav-link vault-nav" href="/vault/" data-no-i18n><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg>Snapshot Vault<svg class="icon sv-link-end" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-      <div id="studio-modules" hidden></div>
     </div>
     <div class="sv-rail-foot" data-no-i18n>Save Vault 3.0 <span>Unofficial fork</span></div>
   </header>
@@ -196,12 +194,13 @@
     </div>
     <div class="status" id="status" aria-live="polite"></div>
   </div>
+  <aside id="studio-modules" class="sv-editor-navigation" aria-label="Save editor navigation" hidden></aside>
   <main id="main" tabindex="-1"><noscript>Save Vault needs JavaScript.</noscript></main>
   <div class="pending" id="pending" role="region" aria-labelledby="pending-title" hidden></div>
   <div class="passed" id="passed" hidden role="status" aria-live="assertive"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="foot">
-    <p class="credit" data-no-i18n>Save Vault is a modified version; not official or supported by NotHGM. Not endorsed by Rockstar Games or Take-Two Interactive. <button class="link" type="button" data-act="go" data-view="credits">Credits</button></p>
+    <p class="credit" data-no-i18n>Save Vault is an unofficial modified version of Save Garage, not made, checked or supported by NotHGM. Not endorsed by Rockstar Games or Take-Two Interactive. <button class="link" type="button" data-act="go" data-view="credits">Licenses &amp; credits</button></p>
     <div class="foot-row">
       <span><span id="connection-note">Runs on your own computer. Your PS5 talks to it over your home network.</span><br><span class="legal"><span data-no-i18n>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">https://github.com/NotHGM/save-garage</a>)</span> Free software under the GNU GPL v3, with no warranty. <a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Source and official releases</a> <button class="link support-link" type="button" data-act="support" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support the project</button> <a class="support-link vip-link" href="https://savegarage.dev/vip" target="_blank" rel="noopener noreferrer" data-act="vip"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>Get VIP</a></span></span>
       <span class="foot-actions"><details class="foot-qr" id="foot-qr" hidden><summary>Open on another device</summary><div class="foot-qr-body"></div></details><button class="link" type="button" data-act="go" data-view="help">Help</button><span id="version"></span><button class="link" id="quit" type="button" hidden>Quit Save Vault</button></span>
