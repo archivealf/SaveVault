@@ -1,10 +1,4 @@
-# Save Vault 3.0 — full story-save editor
-
-**Unofficial modified source version. Not made, checked or supported by NotHGM.**
-
-Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
-
-GPL-3.0 with the additional terms in NOTICE. Upstream code and third-party notices are retained. See LICENSE, NOTICE, CREDITS.md and UPSTREAM-README.md. Support the original project at https://savegarage.dev/support if desired.
+# Save Vault 3.0 — full GTA VI story save editor
 
 ## Meridian workspace redesign
 
