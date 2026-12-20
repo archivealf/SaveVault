@@ -28,14 +28,6 @@ Open **Snapshot Vault** from the main editor.
 
 These new tools work on local archives; they do not perform console uploads or add cross-platform conversion. Existing upstream console workflows and garage modules remain unchanged.
 
-### Feature research
-
-- [ViceHex](https://github.com/spk-c/ViceHex): documents offline multi-save editing and file comparison. These inspired the new independently implemented compare and batch workflows; its preview conversion codec was not ported.
-- [LeonidaSaveEditor](https://github.com/Stenda-Group/LeonidaSaveEditor): documents money, stats, inventory, weapons/parts and garage editing. Save Vault 2.2 already has these categories.
-- [Vice City Studio](https://github.com/DVS-code/Vice-City-Studio/blob/main/savetool/README.md): documents an editor based on Save Garage with wardrobe, weapons and vehicle recipes. These overlap the existing full editor.
-
-No new third-party code from these three repositories is included. Their documented workflows were compared against the 2.2 code and the new features were implemented in the existing Vault bridge.
-
 ## Start the app
 
 Requires Windows 10/11 or macOS/Linux, Python 3.10+ and curl. Windows is required for the Xbox cloud workflow.
