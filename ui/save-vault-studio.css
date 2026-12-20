@@ -209,3 +209,82 @@ body > .foot {padding-block:1rem 1.4rem}
   .sv-rail-scroll > .sv-nav-label:last-of-type {display:none}
   .sv-nav-link.vault-nav {margin:.35rem 0}
 }
+
+/* Save Vault • Dusk. Keep custom palettes and high contrast overrides intact. */
+:root:not([data-palette]):not([data-theme="light"]):not([data-cv]) {
+  --sg-night-950:#0e0e18; --sg-night-900:#171725; --sg-night-850:#202033;
+  --sg-night-800:#2c2b41; --sg-night-750:#39384e; --sg-night-700:#54516b;
+  --sg-shell:#faf7ff; --sg-haze:#cecadd; --sg-smoke:#aaa6bf;
+  --sg-coral:#ff9b86; --sg-vice-magenta:#ff8baf; --sg-sunset:#ffa28a;
+  --sg-sunset-hi:#ffc2a0; --sg-sunset-ink:#29111a; --sg-focus:#ffceaa;
+  --sg-glow-sunset:0 0 0 1px var(--sg-coral);
+}
+.mast .brand .sv-logo {display:block;width:3rem;height:3rem;flex:none}
+.sv-brand-text strong {font-size:1.32rem;letter-spacing:-.05em}
+.sv-brand-text small {letter-spacing:.015em}
+.mast .brand {gap:.8rem}
+.sv-toolbar :is(.mast-pill,.lang,.pill), .btn, .sv-nav-link {border-radius:.65rem}
+body > main {padding-top:clamp(1rem,2vw,2rem)}
+.sgpm > .title-card, main > .st3-head:has(+ .st3-body .find), main > .st3-head:has(+ .st3-body .st3-ready) {
+  position:relative; isolation:isolate; overflow:hidden; border:1px solid #ffffff20;
+  border-radius:1.2rem; min-height:clamp(13rem,21vw,19rem); align-content:center;
+  padding:clamp(1.3rem,3vw,3rem); gap:.85rem;
+  background:linear-gradient(90deg,#161322 0%,#191526f2 23%,#191526a6 44%,transparent 70%),
+    url('art/skyline.webp') right top / auto 116% no-repeat,#161322;
+}
+:is(.sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready)) :is(h1,p) {
+  color:#fff9f6;max-width:min(48%,42ch);text-shadow:0 1px 5px #0b081b99;
+}
+:is(.sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready)) h1 {
+  font-size:clamp(2.05rem,3.6vw,3.55rem);line-height:1.02;letter-spacing:-.052em;text-wrap:balance;
+}
+.sgpm > .title-card .chip {border:1px solid #ffad9859;background:#422c3b;color:#ffd2bb}
+.sgpm > .title-card .st3-here {color:inherit}
+.sgpm-platforms {gap:1.25rem;margin-top:1.25rem}
+.sgpm-platforms > .sgpm-choice {
+  --shot:url('art/standouts/0d4e5f4d-7d48eaee.webp');--rim:#a6c3ff;
+  overflow:hidden;isolation:isolate;min-height:17rem;padding:1.45rem;
+  justify-content:flex-end;border:1px solid #ffffff29;border-radius:1rem;
+  background:#161727;color:#fff;gap:.45rem;
+}
+.sgpm-platforms > [data-sgpm-choice=xbox] {--shot:url('art/standouts/0bba2261-0f7cea84.webp');--rim:#9fe9ad}
+.sgpm-platforms > .sgpm-choice::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#10101ffc 0%,#11101fc9 37%,#0b091421 85%),var(--shot) center 54% / cover;
+  transition:transform .3s ease;
+}
+.sgpm-platforms > .sgpm-choice > .icon {position:absolute;inset-block-start:1.2rem;inset-inline-start:1.25rem;
+  color:var(--rim);background:#11101fd9;border:1px solid #ffffff38;border-radius:.8rem;padding:.5rem}
+.sgpm-platforms > .sgpm-choice::after {font-size:1.45rem;color:white;background:#11101fc9;
+  width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;line-height:1}
+.sgpm-platforms .sgpm-choice:disabled::after {display:none}
+.sgpm-platforms .sgpm-name {color:white;font-size:1.65rem;font-weight:730;letter-spacing:-.04em}
+.sgpm-platforms .sgpm-note {color:#eeeefa;font-size:.94rem}
+.sgpm-platforms .risk {font-size:.8rem;background:#422c22;color:#ffdfb1;border-color:#ffbf694d;white-space:normal}
+.sgpm-platforms > .sgpm-choice:is(:hover,:focus-visible) {border-color:var(--rim)}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .sgpm-platforms > .sgpm-choice:hover::before {transform:scale(1.035)}
+}
+.sgpm-other .sgpm-local {border:1px solid var(--sg-line-2);border-radius:1rem;display:grid;
+  grid-template-columns:auto 1fr;gap:.3rem 1rem;padding:1.3rem 3rem 1.3rem 1.3rem}
+.sgpm-other .sgpm-local > .icon {grid-row:1/5}
+.sgpm-other .sgpm-local > span {grid-column:2}
+.hub-grid {gap:1rem}
+.hub-grid .task {border-radius:1rem;padding:1.2rem}
+@media(max-width:1000px){
+  .sgpm-platforms > .sgpm-choice {min-height:19rem}
+}
+@media(max-width:760px){
+  .sgpm-platforms > .sgpm-choice {min-height:15rem}
+  :is(.sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready)) {
+    background:linear-gradient(0deg,#161322 1%,#161322ed 37%,transparent 81%),url('art/skyline.webp') 88% top / auto 70% no-repeat,#161322;
+    min-height:21rem;align-content:end;padding:1.2rem;gap:.65rem;
+  }
+  :is(.sgpm > .title-card,main > .st3-head:has(+ .st3-body .find),main > .st3-head:has(+ .st3-body .st3-ready)) :is(h1,p) {max-width:100%}
+  .sgpm-other .sgpm-local {display:flex;gap:.6rem}
+}
+
+.sgpm > .title-card .chip {display:inline-flex;gap:.35rem;padding:.28rem .68rem;border-radius:2rem;font-size:.8rem}
+.sgpm-other .sgpm-local {min-height:0}
+.sgpm-platforms > .sgpm-choice::before {background-image:linear-gradient(0deg,#10101ff7 0%,#11101fba 30%,#0b091408 76%),var(--shot)}
+@media(prefers-reduced-motion:reduce){.sgpm-platforms > .sgpm-choice::before{transition:none}}

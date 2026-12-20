@@ -119,4 +119,7 @@ def picture(model, preset):
     if (model, preset) in WRONG_FACING_CAPTURES:
         return None
     name = '%08x-%08x.webp' % (model, preset)
-    return name if (ART / name).is_file() else None
+    if (ART / name).is_file():
+        return name
+    from catalog_art import picture as catalog_picture
+    return name if catalog_picture(ART.parent.parent, 'art/standouts/' + name) else None

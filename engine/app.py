@@ -11028,6 +11028,12 @@ class H(BaseHTTPRequestHandler):
                 return self._send(404, {'error': 'not_found'})
             return self._send(200, raw=f.read_bytes(), ctype=MAP_ART_TYPES[f.suffix.lower()], headers={'X-Content-Type-Options': 'nosniff'})
         base, rel = UI, path.lstrip('/')
+        if rel.startswith('art/') and rel.endswith('.webp'):
+            from catalog_art import picture
+            photo = picture(base, rel)
+            if photo is not None:
+                return self._send(200, raw=photo, ctype='image/webp',
+                                  headers={'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=3600'})
         f = (base / (rel or 'index.html')).resolve()
         if base.resolve() not in f.parents or not f.is_file():
             return self._send(404, {'error': 'not_found'})

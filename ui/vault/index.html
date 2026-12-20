@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="vault-token" content="__SESSION_TOKEN__">
-<title>Save Vault 3.0 — Snapshot library</title><link rel="stylesheet" href="/vault/style.css"><script src="/vault/app.js" defer></script>
+<link rel="icon" href="/art/icon.svg" type="image/svg+xml"><title>Save Vault 3.0 — Snapshot library</title><link rel="stylesheet" href="/vault/style.css"><script src="/vault/app.js" defer></script>
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span></span><span><b>Save Vault</b><small>Snapshot library</small></span></a>
+  <a class="brand" href="/"><img class="sv-logo" width="46" height="46" src="/art/icon.svg" alt=""><span><b>Save Vault</b><small>Snapshot library</small></span></a>
   <a class="nav editor-return" href="/"><span class="nav-icon">←</span>Full story editor</a><div class="side-label">Save library</div>
   <nav aria-label="Workspace">
     <button data-filter="All" class="nav active"><span class="nav-icon">▦</span>All slots <span id="allCount" class="nav-count">0</span></button>
@@ -19,7 +19,7 @@
   <div class="side-foot"><span class="shield">✓</span> <div>Local files only<small>No console or account connection</small></div></div>
 </aside>
 <main>
-  <header><div><p class="eyebrow">Workspace / Library</p><h1>Snapshot Vault</h1><p class="subtitle">Manage save slots, transfer snapshots and restore earlier versions.</p></div><div class="actions"><button id="compareLabBtn" class="secondary">Compare saves</button><button id="batchLabBtn" class="secondary">Batch edit</button><button id="captureBtn" class="secondary">Capture open save</button><button id="importPackBtn" class="secondary">Import backup</button><button id="importBtn" class="primary"><span>+</span> Import save</button></div></header>
+  <header><div class="archive-cover"><p class="eyebrow">Workspace / Library</p><h1>Snapshot Vault</h1><p class="subtitle">Manage save slots, transfer snapshots and restore earlier versions.</p></div><div class="actions"><button id="compareLabBtn" class="secondary">Compare saves</button><button id="batchLabBtn" class="secondary">Batch edit</button><button id="captureBtn" class="secondary">Capture open save</button><button id="importPackBtn" class="secondary">Import backup</button><button id="importBtn" class="primary"><span>+</span> Import save</button></div></header>
   <div class="stats"><div class="stat"><span>Saved slots</span><strong id="slotTotal">0</strong><small>Across both platforms</small></div><div class="stat"><span>Unique payload storage</span><strong id="storageTotal">0 B</strong><small>Deduplicated by hash</small></div><div class="stat"><span>Console connectivity</span><strong class="offline-value">Offline</strong><small>Local-only operations</small></div></div>
   <div class="workgrid">
     <section class="panel library-panel">

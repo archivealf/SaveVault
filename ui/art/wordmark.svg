@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 42"><rect width="40" height="40" rx="8" fill="#79a9ff"/><path d="M7 10h26v20H7zM13 16h14v8H13zM17 20h6" fill="none" stroke="#0d2043" stroke-width="2.2"/><text x="52" y="28" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#edf2fa">Save Vault</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 64"><defs><linearGradient id="dusk" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ffe18d"/><stop offset=".46" stop-color="#ff887a"/><stop offset="1" stop-color="#e953aa"/></linearGradient></defs>
+<rect x="1" y="1" width="62" height="62" rx="17" fill="#151329" stroke="#4f405f" stroke-width="2"/>
+<path fill="url(#dusk)" d="M9 27a23 23 0 0 1 46 0H9Zm0 3h46v3H9zm2 6h42v3H11z"/>
+<path fill="#151329" d="M7 21h50L34 56h-7z"/>
+<path fill="#fff5e9" d="M9 24h23l-3 5H17l3 4h9l5 8-5 8-6-9h5l-1-2H17zm24 0h6l-1 11 10-11h7L34 51l-3-5 5-7z"/><text x="76" y="44" fill="#fff5e9" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="-1.7">Save Vault</text></svg>

@@ -1,5 +1,9 @@
 # Image credits
 
+## Save Vault visual update
+
+The Save Vault sunset monogram and wordmark are original to this fork. The scene illustrations, character portraits and catalogue images come from the supplied Predatuh-Leoniduh-Edituh source archive. Its banner artwork is stored as skyline.webp. The six stylized landscape backgrounds in this version differ from the upstream images described below. The vehicle, plate, weapon and standout files are stored at their original relative paths inside catalog.zip. Game imagery remains subject to its respective rights holders and is separate from the code licence.
+
 Save Garage is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive. The
 images in this folder show Grand Theft Auto VI. GTA VI and everything shown in them are (c) Rockstar Games /
 Take-Two Interactive. They are not covered by Save Garage's licence (the GNU GPL v3): the GPL covers Save
